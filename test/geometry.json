@@ -1,0 +1,167 @@
+{
+  "A": {
+    "zero_overlap_checks": 63,
+    "parts": {
+      "Shell": {
+        "mm": [
+          116.0,
+          62.0,
+          83.4
+        ],
+        "solid_cm3": 73.126,
+        "triangles": 9500
+      },
+      "Rear": {
+        "mm": [
+          116.0,
+          62.0,
+          2.6
+        ],
+        "solid_cm3": 15.912,
+        "triangles": 4482
+      },
+      "PD": {
+        "mm": [
+          29.6,
+          8.0,
+          15.1
+        ],
+        "solid_cm3": 1.568,
+        "triangles": 1124
+      },
+      "CTRL": {
+        "mm": [
+          32.5,
+          8.0,
+          19.1
+        ],
+        "solid_cm3": 1.595,
+        "triangles": 1124
+      },
+      "Trim": {
+        "mm": [
+          115.8,
+          61.8,
+          1.6
+        ],
+        "solid_cm3": 4.328,
+        "triangles": 1042
+      }
+    }
+  },
+  "B": {
+    "zero_overlap_checks": 63,
+    "parts": {
+      "Shell": {
+        "mm": [
+          98.0,
+          78.0,
+          83.4
+        ],
+        "solid_cm3": 73.342,
+        "triangles": 9506
+      },
+      "Rear": {
+        "mm": [
+          98.0,
+          78.0,
+          2.6
+        ],
+        "solid_cm3": 17.088,
+        "triangles": 4484
+      },
+      "PD": {
+        "mm": [
+          29.6,
+          8.0,
+          15.1
+        ],
+        "solid_cm3": 1.568,
+        "triangles": 1124
+      },
+      "CTRL": {
+        "mm": [
+          32.5,
+          8.0,
+          19.1
+        ],
+        "solid_cm3": 1.595,
+        "triangles": 1124
+      },
+      "Trim": {
+        "mm": [
+          97.8,
+          77.8,
+          1.6
+        ],
+        "solid_cm3": 5.053,
+        "triangles": 1046
+      }
+    }
+  },
+  "00_fit": {
+    "SX_ring": {
+      "mm": [
+        89.0,
+        54.0,
+        2.2
+      ],
+      "solid_cm3": 2.816,
+      "triangles": 256
+    },
+    "Posts": {
+      "mm": [
+        36.0,
+        18.0,
+        2.2
+      ],
+      "solid_cm3": 1.194,
+      "triangles": 724
+    },
+    "CTRL_wall": {
+      "mm": [
+        36.0,
+        23.0,
+        2.4
+      ],
+      "solid_cm3": 1.753,
+      "triangles": 1336
+    },
+    "PD_wall": {
+      "mm": [
+        34.0,
+        23.0,
+        2.6
+      ],
+      "solid_cm3": 1.716,
+      "triangles": 1322
+    },
+    "CTRL": {
+      "mm": [
+        32.5,
+        8.0,
+        19.1
+      ],
+      "solid_cm3": 1.595,
+      "triangles": 1124
+    },
+    "PD": {
+      "mm": [
+        29.6,
+        8.0,
+        15.1
+      ],
+      "solid_cm3": 1.568,
+      "triangles": 1124
+    },
+    "Pilot": {
+      "mm": [
+        10.0,
+        10.0,
+        12.0
+      ],
+      "solid_cm3": 1.104,
+      "triangles": 460
+    }
+  }
+}

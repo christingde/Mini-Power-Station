@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SX150C · 制作与调试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f2f3;color:#182631;font:16px/1.8 "Microsoft YaHei UI",sans-serif}main{width:min(1050px,100%);margin:auto;background:white;padding:clamp(18px,5vw,60px)}
+header,nav{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}nav{justify-content:flex-start;gap:14px}h1,h2,h3{line-height:1.3;margin:0 0 14px}h1{font-size:clamp(27px,4vw,42px)}h2{font-size:25px;margin-top:44px;border-top:1px solid #ced6dc;padding-top:26px}h3{font-size:18px;margin-top:25px}strong,em{color:#145a58;font-style:normal}a{color:#006561;text-decoration-thickness:1px;text-underline-offset:4px}small,figcaption{font-size:14px;color:#546570}
+img{width:100%;display:block;border-radius:10px;margin:15px 0 6px}figure{margin:20px 0}p,ul,ol{margin:8px 0 16px}li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;vertical-align:top;border-bottom:1px solid #dfe5e9}th{background:#eaf0f3}td:first-child{font-weight:600;min-width:80px}aside{padding:16px 20px;background:#fff5df;border-left:4px solid #df9e33;margin:20px 0}.bar{color:#226e69;letter-spacing:.11em;font-weight:bold;font:600 14px/2 'Segoe UI',sans-serif}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.button{background:#155f5d;color:white;text-decoration:none;border-radius:7px;padding:9px 15px;display:inline-block}code{background:#eef2f4;padding:2px 4px;border-radius:5px}svg{width:100%;height:auto}details{margin:24px 0}summary{cursor:pointer;color:#155f5d;font-weight:600}
+@media(max-width:700px){.grid{display:block}th,td{padding:6px 4px;font-size:13px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}h2,h3{break-after:avoid}table,figure,aside,svg,tr{break-inside:avoid}nav{display:none}.page{break-before:page}}
+</style>
+<main><header><div><div class="bar">SX150C　 /　 REV 0.1　 /　 FIT CHECK</div><h1>双 USB-C 桌面电源</h1></div><a class="button" href="Control.html">打开本地控制页 ↗</a></header>
+<nav><a href="#print">A1 试打</a><a href="#buy">器件清单</a><a href="#wire">接线</a><a href="#build">装配</a><a href="#power">首次通电</a><a href="#cad">修改模型</a></nav>
+<figure><img src="preview/01_AB.png" alt="左为深色横版，右为浅色高版"><figcaption>左 A，右 B。两款使用同一套电路。屏幕、键帽、旋钮、端子和颜色为装配示意，实际由所购模块决定。</figcaption></figure>
+<p>背面 <b>PD IN</b> 只供电，右侧 <b>CTRL</b> 只连接电脑。前面板保留 SX 的旋钮、按键和红黑输出。没有继电器、ESP32 或蓝牙。电脑通过 USB 串口直接发 Modbus RTU，原项目依赖 ESP32 的上位机协议不适用。只接背面电源也可在面板调节。</p>
+<aside>首版用于试装。模型通过网格、几何包络和切片检查，尚未实际打印、装机或带载。先确认手中的是参考项目对应的 SX150C（说明书正文 ZK-SK150C），第二张外观图上的 SK150PRO / 120X 型号仅供造型参考。</aside>
+<h2 id="print">01　先用一小盘验证配合</h2>
+<table><tr><th>拓竹 A1 工程</th><th>主体宽 × 高 × 深</th><th>选型</th><th>估算</th></tr>
+<tr><td><a href="A1/00_fit.3mf">00_fit</a></td><td>7 个试件</td><td>两版共用。先打这盘</td><td>13.3 g · 59 分</td></tr>
+<tr><td><a href="A1/A.3mf">A · 横版</a></td><td>116 × 62 × 86 mm</td><td>上红下黑，孔距 24 mm。适合独立表笔线</td><td>109.0 g · 4 时 48 分</td></tr>
+<tr><td><a href="A1/B.3mf">B · 高版</a></td><td>98 × 78 × 86 mm</td><td>左黑右红，孔距 19.05 mm。桌面占宽较小</td><td>110.7 g · 4 时 49 分</td></tr></table>
+<p>标注尺寸含后盖，未计旋钮、端子、脚垫和可选面框。面框加薄胶约 1.75 mm。两版任选一盘即可。3MF 保存了分件与摆放，未附机器运动指令，按自己的耗材和热床重新预览切片。</p>
+<p>本机试切采用 0.4 mm 喷嘴、0.20 mm 标准层高、通用 PETG、纹理 PEI 板、4 圈墙、20% 填充，无支撑。主体正面向下，后盖外侧向下。保持比例 100%。支架贴壁面朝下，附着不足时给小件单独加外沿。面框可省略或换色单打。正式件避免把材料的耐热能力当作已验证的工作温度。</p>
+<ol>
+<li><b>SX_ring</b> 厚 2.2 mm。主孔 78.4 × 44.4，中央卡耳总宽 81.4、高 12.4。对照 83 × 48 mm 面唇检查通过、盖边和弹扣回弹。若无法扣住，量取卡槽到面唇距离，先改单独试框。</li>
+<li><b>Posts</b> 两孔分别为 Ø8.0 和 Ø8.1，主壳采用 Ø8.1。核对绝缘套、锁母、尾部及装上端子后的扭转。面框让位 Ø12.8，所购端子外圈太大时可跳过面框。</li>
+<li><b>PD_wall / CTRL_wall</b> 与对应支架合装。两口通孔 10.3 × 4.7，外部让位 17.4 × 8.8。用实际线材正反试插，检查插到底、母座不退、插头胶壳与螺钉不顶。右壁竖打时孔边会有差异，试片只能预检。</li>
+<li><b>Pilot</b> 的 Ø2.5 底孔试后盖螺丝。支架的 Ø2.0 底孔试小螺丝。用手拧，发现发白或开裂就调整底孔。试好的支架可复用。</li></ol>
+<h2 id="buy" class="page">02　需要准备的器件</h2>
+<p>商品链接沿用<a href="https://github.com/chuckie0329/power_module#模块与配件采购">原项目的采购索引</a>，型号和批次以收到的实物为准。支架尺寸固定，购买前先比对下面的规格。</p>
+<table><tr><th>物料</th><th>数量</th><th>筛选与检查</th></tr>
+<tr><td><a href="https://item.taobao.com/item.htm?id=862021442751">SX150C</a></td><td>1</td><td>带 TTL Modbus 和原风扇。资料深度有 25 / 48 mm 两种说法，内部按 48 mm 检查。量含端子、线弯、风扇的真实深度。</td></tr>
+<tr><td><a href="https://item.taobao.com/item.htm?id=1067224413274">Mini PD 受电板</a></td><td>1</td><td>约 10 宽 × 13 深。选可固定请求 20 V 的型号，按所购版本选择焊盘。要评估 75 W 输出需完整验证 20 V / 5 A 能力。</td></tr>
+<tr><td>充电头、线</td><td>1 套</td><td>单口明确支持固定 20 V / 5 A，配 5 A E-Marker 线。另备一根支持数据的 USB 线给 CTRL。</td></tr>
+<tr><td><a href="https://item.taobao.com/item.htm?id=967672205574">CH340E 串口板</a></td><td>1</td><td>紫色 USB-C 款，16 宽 × 17 深，由电脑供电。核对 5 V TTL 标注与实际电平，确认 C 对 C 可正反枚举。</td></tr>
+<tr><td><a href="https://www.ti.com/product/ISO7721">ISO7721 小板</a></td><td>1</td><td>推荐双向各一路、双侧独立供电、默认输出高的非 F 版。底部暂留 26 × 18 × 10 mm 含绝缘垫。按实测电平备相应稳压，板尺寸超出需改位置。</td></tr>
+<tr><td><a href="https://item.taobao.com/item.htm?id=909723612339">4 mm 香蕉母座</a></td><td>红黑各 1</td><td>短体绝缘型，约 Ø8 安装孔，额定直流电压、电流须覆盖实际使用。预留尾部接线空间。</td></tr>
+<tr><td>线材与五金</td><td>1 套</td><td>输入短线可从 AWG18、输出 AWG16 评估，按端子容量、温升和压降复核。配套串口插头、绝缘套、固定垫、2.5 mm 窄尼龙扎带 2 根、脚垫 4 个。建议试配塑料用盘头自攻螺丝 Ø3 × 10 四颗、Ø2.5 × 8 四颗。</td></tr></table>
+<figure><img src="preview/03_ports.png"><figcaption>从机身右后方看。右壁靠后标有 CTRL，背板标有 PD IN。不要用手边的两根 C 线随意互换。</figcaption></figure>
+<h2 class="page" id="wire">03　按信号名接线</h2>
+<svg viewBox="0 0 920 375" xmlns="http://www.w3.org/2000/svg" style="font:16px 'Microsoft YaHei UI',sans-serif;fill:#182631">
+<defs><marker id="arr" orient="auto-start-reverse" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5"><path d="M0 0 10 5 0 10Z" fill="#126c6a"/></marker></defs>
+<rect width="920" height="375" fill="#f0f4f6" rx="15"/>
+<g fill="white" stroke="#c9d2d9"><rect x="22" y="28" width="212" height="127" rx="8"/><rect x="380" y="28" width="160" height="127" rx="8"/><rect x="686" y="28" width="212" height="127" rx="8"/><rect x="22" y="203" width="212" height="144" rx="8"/><rect x="380" y="203" width="160" height="144" rx="8"/><rect x="686" y="203" width="212" height="144" rx="8"/></g>
+<g text-anchor="middle" font-size="17" font-weight="bold"><text x="128" y="60">背面 PD IN</text><text x="460" y="60">SX150C</text><text x="792" y="60">前置香蕉座</text>
+<text x="128" y="234">右侧 CH340E</text><text x="460" y="234">ISO7721</text><text x="792" y="234">SX 通信排针</text></g>
+<g text-anchor="middle"><text x="128" y="103">20 V 受电板</text><text x="128" y="130" font-size="14">先量电压和极性</text><text x="792" y="98">红　＋</text><text x="792" y="132">黑　−</text>
+<text x="308" y="85">PD +</text><text x="308" y="119">PD −</text><text x="615" y="85">OUT +</text><text x="615" y="119">OUT −</text>
+<text x="419" y="98">IN +</text><text x="419" y="132">IN −</text><text x="495" y="98">+</text><text x="495" y="132">−</text>
+<text x="128" y="274">TXD</text><text x="128" y="309">RXD</text><text x="792" y="274">RX</text><text x="792" y="309">TX</text>
+<text x="417" y="274">3</text><text x="417" y="309">2</text><text x="502" y="274">6</text><text x="502" y="309">7</text>
+<text x="303" y="332" font-size="14">电脑侧 GND1</text><text x="615" y="332" font-size="14">模块侧 GND2</text>
+<text x="460" y="186" fill="#48616e" font-size="14">下图的数字仅适用于 ISO7721 的 D / DWV 八脚封装，板上排针以丝印为准</text></g>
+<path d="M234 92H380M540 92H686" stroke="#ce423a" stroke-width="3"/><path d="M234 126H380M540 126H686" stroke="#263e4c" stroke-width="3"/>
+<path d="M460 245V338" stroke="#82989e" stroke-dasharray="5 4" stroke-width="2"/>
+<g fill="none" stroke="#126c6a" stroke-width="3" marker-end="url(#arr)"><path d="M234 268H380"/><path d="M540 268H686"/><path d="M686 303H540"/><path d="M380 303H234"/></g></svg>
+<p><strong>功率回路</strong>　将 PD 板设置为固定请求 20 V。正负分别接 SX IN+、IN−，SX OUT+ 接红座，OUT− 接黑座。风扇保留原插头。不要把控制口的 VBUS 并入主电源，不要把 OUT− 改接到 IN− 或串口地。请按实物端子丝印判定顺序。</p>
+<p><strong>通信回路</strong>　建议隔离 UART，减少台式机 USB 地与负载形成额外回路的可能。ISO7721 的两路信号方向相反，两侧各自供电。选带独立供电脚的非反相板。若用八脚 D / DWV 型号，按 <a href="https://www.ti.com/lit/ds/symlink/iso7721.pdf">TI 数据表图 5-4 与表 5-1</a> 核对。自制板须在每组 VCC 与对应地之间就近加 0.1 µF 去耦。</p>
+<table><tr><th>连接</th><th>电脑侧</th><th>模块侧</th></tr>
+<tr><td>供电</td><td>VCC1（1）取与 CH340E 逻辑匹配的本地稳压，GND1（4）接 CH340E GND</td><td>VCC2（8）取与 SX 逻辑匹配、随 SX 掉电的本地稳压，GND2（5）接 SX 通信 GND</td></tr>
+<tr><td>去程</td><td>CH340E TXD → INB（3）</td><td>OUTB（6）→ SX RX</td></tr>
+<tr><td>回程</td><td>OUTA（2）→ CH340E RXD</td><td>SX TX → INA（7）</td></tr></table>
+<aside>GND1 和 GND2 之间不要另接跨线。先查两板的逻辑规格、测空闲高电平并核对 RX 允许范围。SX 的 +5V 丝印不能证明 TX/RX 电平或可供电流。只有确认辅助口容量与稳压后才可用它供 VCC2，若为 3.3 V 逻辑应另稳到 3.3 V。否则选从 PD 20 V 输入取电的适配稳压板并复核其空间和上电顺序。禁止把 20 V 接到隔离器、USB 5 V 或信号脚。隔离串口不代表主输出具有安全隔离能力。</aside>
+<p>DTR、额外电源脚、温度端子按本方案悬空并绝缘。选板时确认隔离器两侧不共地，无跨侧供电桥。装好后断电检查两域是否被固定件或屏蔽层意外短接。未核实电平前不要试接 TTL，更不能接 RS-232 或 RS-485。</p>
+<h2 class="page" id="build">04　先试装，再布线</h2>
+<figure><img src="preview/04_assembly.png"><figcaption>B 版分解视图。左起为模块与插座、可选装饰面框、筒形主壳、可拆后盖。图中省略线束，模块背部为示意。</figcaption></figure>
+<ol>
+<li>先断开两根 USB 和负载。核对开孔，必要时清理首层外扩。若装 Trim，先用约 0.15 mm 薄胶贴在前脸，面框只起装饰作用。先固定接线柱，锁紧绝缘肩和锁母，给尾端留绝缘套。预接线并核对输出极性，再从正面装入 SX。</li>
+<li>将小板沿支架两边承台放入，USB 母座朝螺孔开口端，板尾抵住内侧限位。利用两侧窄槽穿细扎带，跨过母座金属壳，扣头避开壳壁和焊盘。不得压芯片、让焊点受力或靠焊线承受插拔。检查前后限位和插拔力，再从壳外上小螺丝。</li>
+<li>CH340E 支架固定在右侧壁，PD 支架固定在后盖。隔离板用绝缘固定垫固定在底面靠后，走线从侧边绕开风扇。功率线和串口线分开，给后盖留可拆线长，避免盖合时夹线或碰到扇叶。主壳、后盖各有四个相配的角孔。</li>
+<li>检查出风、进风和原风扇间隙，线束远离散热器。完成低功率验证后再装后盖。四角螺丝对角紧固，机底可贴防滑脚垫。不要堵住顶、侧、后三面散热槽。</li></ol>
+<figure><img src="preview/05_inside.png"><figcaption>拆下后盖，从背面看 B 版。画面左侧为机身右壁的串口板，底部为隔离小板示意。PD 板随盖拆走。线束、额外稳压和扎带未纳入碰撞计算。</figcaption></figure><h2 id="power" class="page">05　首次通电和电脑控制</h2>
+<ol>
+<li><b>单独验 PD。</b>不要接 SX、电脑或负载。将受电板按该版本的说明设置为 20 V，接充电头，量输出端电压、极性和重插行为。确认后断电再接 SX。多口充电器分配功率可能导致重新协商。显示 20 V 无法证明拿到了 5 A。</li>
+<li><b>单独验 SX。</b>不接负载。设开机默认输出关闭，关闭预设组自动输出，检查断电重启状态。按所接负载设置 OVP、OCP、OPP、LVP 和温度保护。固定 20 V 供电可参考 18 V 欠压保护，初次低功率调试可从 5 W 的 OPP 开始，按实物设置范围复核。主输出 OFF 时也要实测端子残压。</li>
+<li><b>只读联调。</b>核对 TTL 电平和两侧电源后，打开桌面 Chrome 或 Edge 的 <a href="Control.html">Control.html</a>。先用“离线演示”练习，断开演示后再接专用串口。初值地址 1、9600、8N1，以面板或该批次说明书为准。核对型号、输入、输出和保护码。页面使用 Web Serial，不需要刷原项目固件。</li>
+<li><b>核对限流单位。</b>保持负载断开，输出关闭，面板设 5.00 V、1.000 A。点击“核对量程”。限流原始值 1000 对应每计数 1 mA，100 对应 10 mA。若不符，停止写入。限流与实测输出电流为两个不同寄存器，后者暂按 10 mA 解码，须带载对表。</li>
+<li><b>低功率起步。</b>先写入 5.00 V、0.10 A，回读后对照面板。空载开输出，用台表测值，关闭并确认无残压。接合适的电子负载逐步测恒压、恒流和保护，监测实际输入、线头、USB 座、风扇和机壳温升。合盖后重复。异常发热、气味、重启或读数错误时断开功率输入并排查。</li></ol>
+<aside><b>75 W 是调试软件的上限，整机持续功率待测。</b>仅在已确认 20 V / 5 A、额定线材及热测试通过的条件下评估该目标。用 85% 效率估算，75 W 输出约需 88.2 W 转换输入，另计附件和线损。限流还要满足设定电压 × 限流 ≤ 当前组 OPP，且不超过模块与接线能力。原机面板可独立改变设定，网页不能充当硬件保护。断开 USB 不会自动关输出，通信失败应在面板检查并关断，必要时断开 PD。</aside>
+<p>控制页对地址 0x0000 起连续读 30 个寄存器，使用 0x10 一次写两项设定、0x06 写 0x0012 启停，并回读状态。开启前检查当前组 S-INI、S-OPP、输入电压、保护状态及设定回读。若与手中版本不兼容，请仅保留面板操作并重新核对寄存器定义。</p>
+<h2 id="cad">06　复测与修改</h2>
+<p>在 <a href="SX150C.blend">Blender 工程</a> 中按 A / B 集合切换版本。Print parts 为可打印件，mockup 是示意模型。实物颜色由所购 SX150C 决定。需要单件补打，选 <a href="print/A/">A 分件</a>、<a href="print/B/">B 分件</a> 或 <a href="print/00_fit/">试件</a> 下已经摆正的 STL。source/assembly 内为装配坐标，请勿直接整套切片。</p>
+<table><tr><th>复测项</th><th>当前假设与改动位置</th></tr>
+<tr><td>面板</td><td>主开孔、耳位总宽 / 高 / 偏移、壁厚在 source/geometry.py 的 SW、SH、EAR_W、EAR_H、EAR_Z、FACE。开孔留量为每边约 0.2 mm。确认卡扣、风扇和接插件超出外壳的距离。</td></tr>
+<tr><td>支架</td><td>USB 参数依次为板宽、深、PCB 底面至接口中心、外沉孔深度、尾部止挡位置。PD 暂取 10 / 13 / 2.55 / 1.50 / 13.45 mm，CTRL 暂取 16 / 17 / 3.25 / 0.80 / 17.45 mm。量实际母座伸出量，检查板底焊点是否超过 1.4 mm 让空，按插接深度调止挡。</td></tr>
+<tr><td>安装坐标</td><td>从正前方看，原点在主壳正面中心，X 向右、Y 向后、Z 向上。两版 PD 中心 X = −31、Z = 0，控制口中心 Y = 66、Z = 0。隔离板中心 X = 0、Y = 66.5，贴在底面内侧。没有预设隔离板孔距。</td></tr>
+<tr><td>检验范围</td><td>test/geometry.json 记录单连通、闭合三角网格的尺寸与包络交集检查次数。包含印件、主模块、插座、小板、母座和隔离板空间。未模拟焊点、卡扣运动、实际线束、风量、螺纹强度和热变形。test/A1_*.json 为本机切片记录，test/control.cjs 为离线测试。</td></tr></table>
+<details><summary>重新生成工程</summary><p>保留原文件备份。用带 NumPy 和 manifold3d 4.0.0 的 Python 3.13 运行 source/geometry.py，再用 Blender 5.3 后台执行 source/render.py。参数化几何是打印尺寸的来源，Blender 工程中的手工编辑不会自动同步到 3MF。调整较大尺寸还需同步检查排盘、渲染占位和脚本中的边界值。source/slice_check.py 使用本机的 Bambu Studio 配置重新导出 A1 工程并试切。非默认安装目录可通过 BAMBU_STUDIO_DIR 指定，命令见 source/README.md。</p></details>
+<h3>核对资料</h3><p><a href="https://github.com/chuckie0329/power_module">PowerModule 项目</a>　·　<a href="https://github.com/chuckie0329/power_module/blob/main/docs/Type-C可调直流电源详细设计书.md">硬件与协议</a>　·　<a href="https://github.com/chuckie0329/power_module/tree/main/modules/SX150">尺寸图与说明书</a>　·　<a href="https://github.com/chuckie0329/power_module/blob/main/firmware/PowerModule/Sx150.cpp">实机寄存器处理</a>　·　<a href="https://www.ti.com/lit/ds/symlink/iso7721.pdf">ISO7721</a>　·　<a href="https://developer.chrome.com/docs/capabilities/serial">Web Serial</a></p>
+</main></html>

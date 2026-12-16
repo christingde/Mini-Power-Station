@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SX150C · 桌面电源</title>
+<style>
+:root{color-scheme:dark;--line:#364049;--mint:#74efc5;--muted:#a2b1bc}*{box-sizing:border-box}
+body{background:#10151a;color:#f3f3ed;margin:0;font:15px/1.65 "Microsoft YaHei UI",sans-serif}main{width:min(950px,94vw);margin:6vh auto}header,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font:600 26px/1.1 "Segoe UI",sans-serif;letter-spacing:.02em;margin:0 0 8px}header{justify-content:space-between;margin-bottom:25px}small,p,.sub{color:var(--muted);font-size:13px}p{margin:10px 0}
+section{background:#1a2128;border:1px solid var(--line);border-radius:15px;padding:20px 24px;margin:16px 0}
+button,input,select{font:inherit;color:inherit;background:#12191f;border-radius:8px;border:1px solid #47535f;padding:8px 13px}input{width:103px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--mint);vertical-align:middle}button{cursor:pointer;background:#293640;white-space:nowrap}button:hover:enabled{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+#connect,#on{background:var(--mint);color:#0b3028;font-weight:bold}#off{background:#692b32;color:#ffd8d8;border-color:#914048}
+#link{font-weight:bold;padding:5px 14px;border-radius:20px;background:#27323b}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}b{font:600 clamp(26px,5vw,54px)/1.45 Consolas,monospace;color:var(--mint);letter-spacing:-.055em}#i{color:#ffd97e}#w{color:#86d2ff}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}#note{color:#ffda98;min-height:26px}#state{font-weight:bold}#details{line-height:2;color:var(--muted);white-space:pre-line}#checks{display:block;margin:15px 0;font-size:14px}
+h2{font-size:17px;margin:0 0 8px}#log{color:var(--muted);max-height:190px;overflow:auto;font:13px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){section{padding:15px}.metrics{grid-template-columns:1fr}.metrics div{display:flex;justify-content:space-between;align-items:center}}
+</style><main>
+<header><div><h1>SX150C &nbsp; / &nbsp; DC</h1><span class="sub">双 USB-C 桌面电源　·　Modbus RTU　·　8N1</span></div><div id="link">未连接</div></header>
+<section><div class="row"><label>速率　<select id="baud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></label>
+<label>地址　<input type="number" min="1" max="247" id="address" value="1"></label>
+<button id="connect">连接控制口</button><button id="demo">离线演示</button><button id="disconnect" disabled>断开</button></div>
+<p>在电脑端 Chrome 或 Edge 打开文件。选择专用于 SX 的串口，速率与地址按面板设置。连接后仅读取状态。</p>
+<div id="note" role="status">拔掉控制线、关闭网页或失去通信后，输出可能仍然带电。</div></section>
+<section><div class="metrics"><div>输出电压　V<br><b id="v">—</b></div><div>输出电流　A<br><b id="i">—</b></div><div>输出功率　W<br><b id="w">—</b></div></div>
+<hr><div class="row" style="justify-content:space-between"><span id="state">输出未知</span><button id="off" disabled>关闭输出</button></div><div id="details"></div>
+<p>输出电流按 10 mA／计数显示，首次带载请与面板和电流表核对。限流值单独校验。</p></section>
+<section><h2>设定与输出</h2><p>首次写入前，断开负载并在面板关闭输出，将设定值调到 5.00 V、1.000 A。核对后点击“核对量程”。量程只在本次连接内有效。关闭输出无需核对。</p>
+<button id="verify" disabled>核对量程</button>　<span id="unit" class="sub">限流量程未核对</span>
+<hr><div class="row"><label>电压 V　<input id="volts" type="number" min=".5" max="40" step=".01" value="5.00"></label>
+<label>限流 A　<input id="amps" type="number" min=".01" max="8" step=".01" value="0.10"></label>
+<button id="apply" disabled>写入并回读</button></div>
+<label id="checks"><input type="checkbox" id="verified"> 我已核对供电能力、线材、保护设置和负载安全范围，且面板与回读相符。</label>
+<button id="on" disabled>开启已回读的输出</button><p>仅在输出关闭时写入。开启前再次检查输入 18.5–21 V、保护码为零、当前组上电关闭、OPP 不高于 75 W，且设定功率不超过 OPP。软件无法确认 PD 电流合同或强制断电。</p>
+</section><details><summary>通信记录</summary><pre id="log"></pre></details></main>
+<script>
+'use strict';
+function check(ok,msg){if(!ok)throw new Error(msg)}
+function crc(a){let r=65535;for(let x of a){r^=x;for(let i=0;i<8;i++)r=(r>>1)^((r&1)?0xa001:0)}return r}
+function frame(a){const c=crc(a);return Uint8Array.from([...a,c&255,c>>8])}
+function word(n){return [n>>8,n&255]}
+function get(a,i){return a[i]*256+a[i+1]}
+function command(id,f,r,n){check(Number.isInteger(id)&&id>0&&id<=247,'地址必须为 1–247');return frame([id,f,...word(r),...word(n)])}
+function pair(id,v,i){return frame([id,16,0,0,0,2,4,...word(v),...word(i)])}
+function decode(q,a){
+ check(a.length>=5&&crc(a)===0&&a[0]===q[0],'帧长度、校验或地址错误')
+ if(a[1]===(q[1]|128))throw Error('Modbus 异常码 '+a[2])
+ check(a[1]===q[1],'功能码错误')
+ if(q[1]===3){
+   const count=get(q,4)
+   check(a.length===5+2*count&&a[2]===count*2,'读回长度错误')
+   return Array.from({length:count},(_,i)=>get(a,3+2*i))
+ }
+ check(a.length===8&&q.slice(0,6).every((v,i)=>v===a[i]),'写入回显不匹配')
+}
+function scaleOf(s){
+ check(!s[18]&&s[0]===500&&[1000,100].includes(s[1]),'请在面板关闭输出，并设定 5.00 V、1.000 A 再核对')
+ return s[1]===1000?1:10
+}
+function setValues(v,i,scale){
+ check(Number.isFinite(v)&&Number.isFinite(i)&&v>=.5&&v<=40&&i>=.01&&i<=8,'电压或电流超出范围')
+ check([v,i].every(x=>Math.abs(100*x-Math.round(100*x))<1e-7),'请使用 0.01 的步进')
+ check(scale===1||scale===10,'请先核对限流量程')
+ check(v*i<=75+1e-8,'设定功率超过 75 W')
+ return [Math.round(v*100),Math.round(i*1000/scale)]
+}
+function allowed(s,p,v,i,k){
+ check(!s[18]&&!s[16],'需先关闭输出并排除保护故障')
+ check(s[5]>=1850&&s[5]<=2100,'输入电压不在 18.5–21 V 范围')
+ check(p[11]===0,'请在面板设置上电默认关闭')
+ check(p[3]>0&&p[3]<=750&&v*i*k<=p[3]*10000,'请核对当前组过功率保护与设定值')
+ check(v>=50&&v<=4000&&i*k>=10&&i*k<=8000,'设定值超出范围')
+}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+class Wire{
+ constructor(port){this.port=port;this.reader=port.readable.getReader();this.writer=port.writable.getWriter()}
+ async exchange(q){
+   await pause(8)
+   await this.writer.write(q)
+   let bytes=[],expired=false
+   const timer=setTimeout(()=>{expired=true;this.reader.cancel().catch(()=>{})},800)
+   try{
+    do{
+      const {value,done}=await this.reader.read()
+      check(!expired&&!done,'读取超时或串口断开')
+      bytes.push(...value)
+    }while(bytes.length<2||bytes.length<((bytes[1]&128)?5:q[1]===3?5+get(q,4)*2:8))
+    return decode(q,bytes)
+   }finally{clearTimeout(timer)}
+ }
+ async close(){
+  try{await this.reader.cancel()}catch{}
+  this.reader.releaseLock();this.writer.releaseLock();await this.port.close()
+ }
+}
+class Demo{
+ constructor(){this.reg=Array(256).fill(0);Object.assign(this.reg,{0:500,1:1000,5:2000,22:4008,23:100,82:1800,83:4100,84:810,85:750})}
+ async exchange(q){
+   const r=get(q,2),n=get(q,4),a=this.reg
+   check(!crc(q),'模拟校验失败')
+   if(q[1]===3)return decode(q,frame([q[0],3,n*2,...a.slice(r,r+n).flatMap(word)]))
+   if(q[1]===16){a[0]=get(q,7);a[1]=get(q,9)}
+   if(q[1]===6){a[r]=n;a[2]=n*a[0];a[3]=n*Math.min(10,Math.floor(a[1]/10));a[4]=Math.round(a[2]*a[3]/1000)}
+   return decode(q,frame(q.slice(0,6)))
+ }
+ async close(){}
+}
+</script>
+<script>
+const el=id=>document.getElementById(id)
+const say=msg=>{el('note').textContent=msg;el('log').textContent=(new Date().toLocaleTimeString()+'  '+msg+'\n'+el('log').textContent).slice(0,5000)}
+let line=null,slave=1,busy=false,last=null,scale=0,identity='',target='',tick=null
+const ident=s=>[s[22],s[23],s[29]].join('/')
+const signature=s=>[ident(s),s[0],s[1]].join(':')
+function clearTarget(){
+ target='';el('verified').checked=false
+}
+function reset(){
+ clearTarget();last=null;scale=0;identity=''
+ for(const id of ['v','i','w'])el(id).textContent='—'
+ el('state').textContent='输出未知';el('details').textContent='';el('unit').textContent='限流量程未核对'
+}
+function buttons(){
+ for(const id of ['connect','demo','baud','address'])el(id).disabled=busy||!!line
+ for(const id of ['disconnect','off','verify'])el(id).disabled=!line||busy
+ el('apply').disabled=!line||busy||!scale||!last||!!last[18]
+ el('on').disabled=el('apply').disabled||!target||!el('verified').checked
+ el('link').textContent=!line?'未连接':line instanceof Demo?'演示 · 无设备':'USB 已连接'
+}
+async function closeLink(){
+ const wire=line;line=null;reset();buttons()
+ if(wire)await wire.close().catch(()=>say('串口关闭异常，请检查设备'))
+}
+function show(s){
+ if(identity&&ident(s)!==identity){reset();say('型号、版本或数据组变化，请重新核对限流单位')}
+ if(target&&signature(s)!==target)clearTarget()
+ last=s
+ el('v').textContent=(s[2]/100).toFixed(2)
+ el('i').textContent=(s[3]/100).toFixed(3)
+ el('w').textContent=(s[4]/10).toFixed(1)
+ el('state').textContent=(s[18]?'输出开启':'输出关闭')+'　'+(['CV','CC'][s[17]]??'模式 '+s[17])+'　保护码 '+s[16]
+ el('details').textContent='输入 '+(s[5]/100).toFixed(2)+' V　设定 '+(s[0]/100).toFixed(2)+' V　限流 '+(scale?(s[1]*scale/1000).toFixed(3)+' A':'原始值 '+s[1])+'\n型号 '+s[22]+'　版本 '+s[23]+'　M'+s[29]+'　更新 '+new Date().toLocaleTimeString()
+ el('unit').textContent=scale?'限流 '+scale+' mA／计数':'限流量程未核对'
+}
+async function sample(){
+ const s=await line.exchange(command(slave,3,0,30))
+ check(s[18]<=1&&s[29]<=10,'状态寄存器与预期不符')
+ show(s);return s
+}
+async function run(job){
+ if(busy)return
+ busy=true;clearTimeout(tick);buttons()
+ try{await job()}catch(e){
+    await closeLink()
+    say('已停止通信，输出未知。请在面板检查并关闭输出。'+e.message)
+ }finally{busy=false;buttons();if(line)tick=setTimeout(()=>run(sample),850)}
+}
+async function connect(demo){
+ reset()
+ slave=Number(el('address').value)
+ if(!Number.isInteger(slave)||slave<1||slave>247)return say('地址必须为 1–247')
+ if(demo)line=new Demo()
+ else{
+    if(!navigator.serial)return say('当前环境没有 Web Serial，请用桌面 Chrome 或 Edge 打开本地文件')
+    let port
+    try{
+       port=await navigator.serial.requestPort()
+       await port.open({baudRate:Number(el('baud').value),dataBits:8,stopBits:1,parity:'none',flowControl:'none'})
+       line=new Wire(port)
+    }catch(e){if(port)await port.close().catch(()=>{});return say('未连接设备。'+e.message)}
+ }
+ await sample()
+ say(demo?'演示数据仅在内存中变化，不会占用串口。':'仅读取状态。断开通信不会自动关闭输出。')
+}
+async function verify(){
+ const s=await sample()
+ let k
+ try{k=scaleOf(s)}catch(e){return say(e.message)}
+ if(!confirm('请确认已断开负载，实体面板显示输出关闭，设定 5.00 V、1.000 A。演示模式使用虚拟面板。'))return
+ const fresh=await sample()
+ if(signature(s)!==signature(fresh)||fresh[18])return say('数据有变化，请重新核对')
+ scale=k;identity=ident(s);clearTarget();show(fresh)
+ say('限流量程已核对。请先写入低功率设定并比对面板。')
+}
+async function apply(on){
+ if(!scale||!last)return
+ const id=identity,k=scale,prior=target
+ let v,i
+ try{[v,i]=setValues(Number(el('volts').value),Number(el('amps').value),k)}catch(e){return say(e.message)}
+ if(on){
+   if(!prior||!el('verified').checked)return
+   if(!confirm('即将开启输出 '+(v/100).toFixed(2)+' V，限流 '+(i*k/1000).toFixed(3)+' A。请确认负载和电源适用。'))return
+ }
+ let s=await sample()
+ if(!scale||ident(s)!==id)return say('组号或设备已变化')
+ const p=await line.exchange(command(slave,3,82+s[29]*16,12))
+ const fresh=await sample()
+ if(ident(fresh)!==id||signature(fresh)!==signature(s)||fresh[18]!==s[18])return say('状态发生变化，未发送写命令')
+ try{allowed(fresh,p,v,i,k)}catch(e){return say(e.message)}
+ if(on){
+    if(prior!==target||signature(fresh)!==prior||fresh[0]!==v||fresh[1]!==i||!el('verified').checked)return say('请重新写入并核对')
+    clearTarget()
+    await line.exchange(command(slave,6,18,1))
+ }else{
+    clearTarget()
+    await line.exchange(pair(slave,v,i))
+ }
+ const back=await sample()
+ if(ident(back)!==id||back[18]!==Number(on)||back[0]!==v||back[1]!==i||back[16]){
+    clearTarget()
+    if(back[18]){await line.exchange(command(slave,6,18,0));await sample()}
+    return say('回读与预期不一致，已禁止再次开启。请在面板检查输出和保护。')
+ }
+ if(!on)target=signature(back)
+ say(on?'已回读开启。请用台表核验负载电压。':'写入已回读，输出关闭。请对照面板确认限流值。')
+}
+async function off(){
+ clearTarget()
+ await line.exchange(command(slave,6,18,0))
+ const s=await sample()
+ say(s[18]?'输出仍开启，请立即在面板关断。':'已回读关闭。输出电容可能有残压。')
+}
+for(const [id,job] of Object.entries({demo:()=>connect(true),connect:()=>connect(false),verify,off,apply:()=>apply(false),on:()=>apply(true),disconnect:async()=>{await closeLink();say('已断开，输出状态未知。请检查面板。')}})){
+ el(id).onclick=()=>run(job)
+}
+for(const name of ['volts','amps'])el(name).oninput=()=>{clearTarget();buttons()}
+el('verified').onchange=buttons
+buttons()
+</script></html>

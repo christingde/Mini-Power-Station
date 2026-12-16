@@ -1,0 +1,182 @@
+{
+  "error_string": "Success.",
+  "layer_height": 0.20000000298023224,
+  "peak_rss_mb": 165.40234375,
+  "plate_index": 0,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 103.23677062988281,
+        "Bridge": 87.47569274902344,
+        "Custom": 372.8802185058594,
+        "Flush": 25.0,
+        "Gap infill": 160.41098022460938,
+        "Inner wall": 964.109375,
+        "Internal solid infill": 422.8242492675781,
+        "Outer wall": 477.093994140625,
+        "Overhang wall": 34.84956359863281,
+        "Sparse infill": 57.9798583984375,
+        "Top surface": 145.03875732421875,
+        "Travel": 684.6807861328125,
+        "Undefined": 667.6835327148438
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFG99",
+          "id": 1,
+          "main_used_g": 13.309480667114258,
+          "total_used_g": 13.309480667114258
+        }
+      ],
+      "id": 1,
+      "layer_filament_change": 0,
+      "main_predication": 3112.55712890625,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 54.0,
+            "height": 2.200000047683716,
+            "width": 89.0,
+            "x": 46.5,
+            "y": 83.0,
+            "z": -3.8418579428878274e-09
+          },
+          "id": 5,
+          "name": "SX_ring",
+          "triangle_count": 256
+        },
+        {
+          "bbox": {
+            "depth": 18.0,
+            "height": 2.200000047683716,
+            "width": 36.0,
+            "x": 148.0,
+            "y": 85.0,
+            "z": -3.8418579428878274e-09
+          },
+          "id": 9,
+          "name": "Posts",
+          "triangle_count": 724
+        },
+        {
+          "bbox": {
+            "depth": 23.0,
+            "height": 2.4000000953674316,
+            "width": 36.0,
+            "x": 74.0,
+            "y": 146.5,
+            "z": 2.3162842754942403e-09
+          },
+          "id": 13,
+          "name": "CTRL_wall",
+          "triangle_count": 1336
+        },
+        {
+          "bbox": {
+            "depth": 23.0,
+            "height": 2.5999999046325684,
+            "width": 34.0,
+            "x": 148.0,
+            "y": 110.5,
+            "z": -2.3162842754942403e-09
+          },
+          "id": 17,
+          "name": "PD_wall",
+          "triangle_count": 1322
+        },
+        {
+          "bbox": {
+            "depth": 8.0,
+            "height": 19.100000381469727,
+            "width": 32.5,
+            "x": 118.75,
+            "y": 153.0,
+            "z": -7.34862837248329e-10
+          },
+          "id": 21,
+          "name": "CTRL",
+          "triangle_count": 1124
+        },
+        {
+          "bbox": {
+            "depth": 8.0,
+            "height": 15.100000381469727,
+            "width": 29.60000228881836,
+            "x": 156.1999969482422,
+            "y": 153.0,
+            "z": -7.34862837248329e-10
+          },
+          "id": 25,
+          "name": "PD",
+          "triangle_count": 1124
+        },
+        {
+          "bbox": {
+            "depth": 10.0,
+            "height": 12.0,
+            "width": 10.0,
+            "x": 201.0,
+            "y": 115.0,
+            "z": 0.0
+          },
+          "id": 29,
+          "name": "Pilot",
+          "triangle_count": 460
+        }
+      ],
+      "times": {
+        "conflict_check_time": 19,
+        "detect_overhangs_time": 3,
+        "export_gcode_time": 430,
+        "flush_plan_time": 0,
+        "generate_support_material_time": 14,
+        "infill_generate_time": 69,
+        "infill_time": 174,
+        "ironing_time": 0,
+        "make_perimeters_time": 123,
+        "multifilament_segment_2d_time": 0,
+        "other_slice_time": 2,
+        "prepare_infill_time": 105,
+        "region_split_time": 0,
+        "skirt_brim_time": 0,
+        "slice_layers_time": 37,
+        "sliced_time": 808,
+        "sliced_time_with_cache": 430,
+        "support_detect_time": 0,
+        "support_interface_time": 0,
+        "support_normal_generate_time": 0,
+        "support_toolpath_time": 0,
+        "support_tree_generate_time": 0,
+        "toolpath_time": 38,
+        "wall_time": 86,
+        "wipe_tower_time": 4
+      },
+      "total_predication": 3518.440185546875,
+      "triangle_count": 6346,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 20.0,
+  "times": {
+    "export_3mf_time": 175,
+    "export_slicedata_time": 0,
+    "export_time": 177,
+    "import_time": 29,
+    "load_slicedata_time": 0,
+    "prepare_time": 31
+  },
+  "upward_compatible_machine": [
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab P2S 0.4 nozzle",
+    "Bambu Lab H2C 0.4 nozzle",
+    "Bambu Lab X2D 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle",
+    "Bambu Lab H3C 0.4 nozzle"
+  ],
+  "wall_loops": 4
+}

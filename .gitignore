@@ -1,0 +1,23 @@
+# Local rebuilds and slicer output
+/.build/
+/.build_lib/
+/slicing/
+/reference/
+*.blend[0-9]*
+*.gcode
+*.gcode.3mf
+*.log
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# Desktop and editor state
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env
+.env.*
