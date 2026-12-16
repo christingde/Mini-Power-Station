@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SX150C · 物料与开孔核对</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf1f2;color:#182f3b;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:3vh auto;padding:4%;background:white;border-radius:14px}
+header{display:flex;justify-content:space-between;font:600 14px/1.6 system-ui;color:#436275;border-bottom:1px solid #bbced6;padding-bottom:.7em}
+h1{font-size:1.85em;margin:.5em 0 0}h2{font-size:1.2em;margin:1.2em 0 .4em}
+p{margin:.4em 0 .9em}a{color:#006977;text-underline-offset:3px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:.7em;border-bottom:1px solid #ccdade}
+th{color:#1f4f5e;background:#eef5f6}th:first-child{width:19%}
+td small{display:block;color:#526876;line-height:1.6;margin-top:.3em}
+aside{margin:1em 0;border-left:4px solid #bc652e;background:#fff5e8;padding:.8em 1em}
+footer{font-size:.88em;color:#455f6e;margin-top:1.3em}
+ul{padding-left:1.3em}li{margin:.4em 0}
+@media(max-width:720px){body{font-size:15px}main{margin:0;border-radius:0}thead{display:none}td{display:block;padding:.45em;border:none}td:first-child{background:#edf5f6;margin-top:12px}td small{display:inline;margin-left:.6em}td:nth-child(2)::before{content:"商品图　";font-weight:bold}td:nth-child(3)::before{content:"模型与试装　";font-weight:bold}}
+@page{size:A4;margin:13mm}
+@media print{body,main{background:white;font-size:10.4pt;margin:0;padding:0}a{color:inherit}tr{break-inside:avoid}aside,th{print-color-adjust:exact}}
+</style>
+<main>
+<header><span>MINI POWER STATION　/　v0.1</span><span>2026-12-17　·　单位 mm</span></header>
+<h1>四款物料与外壳开孔核对</h1>
+<p>点物料名可打开对应商品。尺寸取自商品详情图，同一链接可能包含多个型号。请核对所选规格，再用下方记录栏填写实测数据。试件编号对应<a href="https://github.com/christingde/Mini-Power-Station/blob/main/A1_materials/00_fit.png">七件位置图</a>。</p>
+<table>
+<thead><tr><th>物料与图纸位置</th><th>商品详情图标注</th><th>当前模型与试装结论</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://item.taobao.com/item.htm?id=909723612339">4 mm 香蕉母座</a><small>母座剖面图和 Drilling 开孔图</small></td>
+<td>面板开孔 <b>Ø8.0 ± 0.1</b>，外缘 Ø10.8，图示总长 15，螺纹 M6 × 0.75。Ø4 是插接孔。未找到独立标注的穿板绝缘凸台外径。</td>
+<td>试片 ② 左孔 Ø8.0，右孔 Ø8.1。A、B 两款正式孔均为 Ø8.1，处于图纸上限。已反馈孔偏大，先实测再改版。</td>
+</tr>
+<tr>
+<td><a href="https://item.taobao.com/item.htm?id=862021442751">SX150C</a><small>ZK-SK150C 参数表及双卡扣开口图</small></td>
+<td>建议主开口 <b>78 × 44</b>，卡耳处总宽 <b>81</b>、高 <b>12</b>。参数表外形 83 × 48 × 48，注明不含旋转编码器。另一张简图标深 25，两处数据有出入。</td>
+<td>试框 ① 的主孔为 78.4 × 44.4，卡耳处 81.4 × 12.4。每边留 0.2，实物试装合适，保留。内部按约 48 深度校核，装机时再检查接线及风扇余量。</td>
+</tr>
+<tr>
+<td><a href="https://item.taobao.com/item.htm?id=1067224413274">Mini PD3.1</a><small>天猫详情 · 主要参数</small></td>
+<td>商品标称外形 <b>13 × 10 × 4</b>。未给出 USB-C 母座中心距板底高度及前伸量。</td>
+<td>试装 ⑤ ＋ ⑥。支架暂按板宽 10、板长 13、板底至接口中心 2.55 建模。需以到货板和常用供电线复核。</td>
+</tr>
+<tr>
+<td><a href="https://item.taobao.com/item.htm?id=967672205574">CH340E 紫色板</a><small>Type-C 款 · 产品尺寸对照图</small></td>
+<td>参数表标固定孔 Ø2。对照图中 <b>16 × 17</b> 尺寸线画在绿色板旁，紫色板未单独标注长宽。黑色板标为 18 × 20。</td>
+<td>试装 ③ ＋ ④。参考原项目暂按 16 × 17、板底至接口中心 3.25 建模。紫色板长宽、接口高度与前伸量仍需确认。</td>
+</tr>
+</tbody>
+</table>
+<aside><b>香蕉座优先测穿过面板的那一圈。</b> 拆下螺母和垫片，确认实际进入面板的是绝缘凸台还是金属螺纹。用卡尺测定位段外径，并比较两个打印孔的实际内径。安装螺母后再检查是否会转动或晃动。</aside>
+<h2>断电试装记录</h2>
+<ul>
+<li>香蕉座定位段外径 ______　凸台高度 ______　试片左孔 ______　右孔 ______　锁紧后 ______</li>
+<li>PD 板宽 × 长 ______ × ______　板底至接口中心 ______　母座伸出板边 ______　插拔 ______</li>
+<li>紫色板宽 × 长 ______ × ______　板底至接口中心 ______　母座伸出板边 ______　插拔 ______</li>
+</ul>
+<footer><a href="https://github.com/chuckie0329/power_module">原项目采购清单</a>　·　<a href="https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip">下载整个项目</a> 后，解压并从项目根目录打开本表，即可离线查看<a href="A1_materials/00_fit_试装说明.html">七件试装图解</a>、<a href="制作说明.html">外壳与装配说明</a>和<a href="source/geometry.py">几何参数</a>。</footer>
+</main>
+</html>

@@ -4,9 +4,22 @@
 
 ![A 版左侧上下排列端子，B 版屏幕下方并排端子](preview/01_AB.png)
 
-**v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。图片为 Blender 渲染。实物配合、串口电平、带载表现和温升尚待验证。
+**v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。图片为 Blender 渲染。SX150C 已通过试框验证，香蕉座试孔偏松。两块 USB-C 小板的配合、串口电平、带载表现和温升尚待验证。
 
-[七件试装图解](A1_materials/打印前请看.md#00_fit-七件怎么用) · [下载 A1 试装图解版打印包](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/A1_materials/SX150C_A1_试装图解版.zip) · [下载整个项目](https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip) · [Blender 工程](SX150C.blend) · [重建与测试](source/README.md)
+[淘宝购买链接](#物料选购与尺寸核对) · [七件试装图解](A1_materials/打印前请看.md#00_fit-七件怎么用) · [下载 A1 试装图解版打印包](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/A1_materials/SX150C_A1_试装图解版.zip) · [下载整个项目](https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip) · [Blender 工程](SX150C.blend) · [重建与测试](source/README.md)
+
+## 物料选购与尺寸核对
+
+以下四个链接来自 [power_module 的采购清单](https://github.com/chuckie0329/power_module)。同一商品页可能包含多个型号，下单前请核对所选规格。试件编号对应[七件位置图](A1_materials/00_fit.png)。
+
+| 物料 | 用量 | 购买链接 | 选型与试装要点 |
+| --- | --- | --- | --- |
+| SX150C 可调电源模块 | 1 块 | [淘宝 · 电源模块](https://item.taobao.com/item.htm?id=862021442751) | 选 SK150C 款，详情图标为 ZK-SK150C。试框 ① 的主开口为 78.4 × 44.4 mm，已试装合适。 |
+| 4 mm 香蕉母座 | 红黑各 1 个 | [淘宝 · 香蕉插座](https://item.taobao.com/item.htm?id=909723612339) | 选“4mm 香蕉插座”。4 mm 是插接孔径，面板开孔另计。试片 ② 有 Ø8.0 和 Ø8.1 mm 两孔，先量穿板定位段外径。 |
+| Mini PD3.1 USB-C 诱骗板 | 1 块 | [天猫 · PD 诱骗板](https://item.taobao.com/item.htm?id=1067224413274) | 背面 PD IN 用，商品标称 13 × 10 × 4 mm。用 ⑤ ＋ ⑥ 核对母座位置和供电线插入深度。 |
+| CH340E USB 转串口板 | 1 块 | [淘宝 · 串口板](https://item.taobao.com/item.htm?id=967672205574) | 选紫色 Type-C 款，用于右侧 CTRL。支架暂按 16 × 17 mm 设计，紫色板尺寸待用 ③ ＋ ④ 复核。 |
+
+[下载物料尺寸核对表（HTML）](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/物料尺寸核对.html)，用浏览器打开即可打印并填写实测数据。也可下载整个项目，在根目录打开 [物料尺寸核对.html](物料尺寸核对.html)，直接跳转到试装图解和制作说明。
 
 ## 先打印试装件
 
