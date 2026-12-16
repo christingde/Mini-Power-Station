@@ -8,6 +8,7 @@
 *.gcode.3mf
 *.log
 *.zip
+!/A1_materials/SX150C_A1_试装图解版.zip
 __pycache__/
 *.py[cod]
 .venv/

@@ -6,11 +6,22 @@
 
 **v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。图片为 Blender 渲染。实物配合、串口电平、带载表现和温升尚待验证。
 
-[下载整个项目](https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip) · [A1 试装盘](A1/00_fit.3mf) · [Blender 工程](SX150C.blend) · [重建与测试](source/README.md)
+[七件试装图解](A1_materials/打印前请看.md#00_fit-七件怎么用) · [下载 A1 试装图解版打印包](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/A1_materials/SX150C_A1_试装图解版.zip) · [下载整个项目](https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip) · [Blender 工程](SX150C.blend) · [重建与测试](source/README.md)
 
 ## 先打印试装件
 
-下载并解压项目，在本地浏览器打开 [制作说明.html](制作说明.html)，可查看采购清单、接线图、装配顺序和首次通电步骤。建议先用同一卷耗材打印试装盘，确认 SX 卡扣、香蕉座绝缘套和两种 USB-C 插头的配合，再选一款整壳打印。
+按手中的耗材选一行，先打印 `00_fit`。A、B 两款外壳共用这七件。打印包内含下表六个 3MF 工程、两张图和离线说明，解压后可用浏览器打开 `A1_materials/00_fit_试装说明.html`。
+
+| 拓竹 A1 耗材 | 试装盘与试切估算 | 横版 · 端子在左 | 高版 · 端子在下 |
+| --- | --- | --- | --- |
+| PLA Basic | [00_fit](A1_materials/PLA_Basic/SX150C_PLA_Basic_00_fit.3mf) · 13.6 g，49 分钟 | [A](A1_materials/PLA_Basic/SX150C_PLA_Basic_A.3mf) | [B](A1_materials/PLA_Basic/SX150C_PLA_Basic_B.3mf) |
+| PETG Basic | [00_fit](A1_materials/PETG_Basic/SX150C_PETG_Basic_00_fit.3mf) · 13.0 g，58 分钟 | [A](A1_materials/PETG_Basic/SX150C_PETG_Basic_A.3mf) | [B](A1_materials/PETG_Basic/SX150C_PETG_Basic_B.3mf) |
+
+**全程断电试装。** 对照[七件位置图](A1_materials/00_fit.png)和 [USB-C 内外侧装配图](A1_materials/00_fit_USB.png)，按[逐件检查表](A1_materials/打印前请看.md#00_fit-七件怎么用)检查卡扣、香蕉座、两组 USB-C 和后盖螺丝。确认配合后再打印整壳，换材料时复测。
+
+## 外壳尺寸与原版 A1 工程
+
+下表保留原版 PETG 预设的试切数据。PLA Basic 和 PETG Basic 的整壳耗时见[材料版打印说明](A1_materials/打印前请看.md)。下载并解压整个项目后，在本地浏览器打开 [制作说明.html](制作说明.html)，可查看采购清单、接线图、装配顺序和首次通电步骤。
 
 | 拓竹 A1 工程 | 主体宽 × 高 × 深 | 端子布局与用途 | PETG 估算 |
 | --- | --- | --- | --- |

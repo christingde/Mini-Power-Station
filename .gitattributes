@@ -3,3 +3,5 @@
 *.stl binary
 *.blend binary
 *.png binary
+*.zip binary
+A1_materials/00_fit_*.html binary
