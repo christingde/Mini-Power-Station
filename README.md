@@ -4,7 +4,7 @@
 
 ![A 版左侧上下排列端子，B 版屏幕下方并排端子](preview/01_AB.png)
 
-**v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。图片为 Blender 渲染。SX150C 已通过试框验证，香蕉座试孔偏松。两块 USB-C 小板的配合、串口电平、带载表现和温升尚待验证。
+**v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。SX150C 已通过试框验证。红色香蕉座试装合适，黑座待按[相同方式](#香蕉座安装对比)复测。两块 USB-C 小板的配合、串口电平、带载表现和温升尚待验证。
 
 [淘宝购买链接](#物料选购与尺寸核对) · [七件试装图解](A1_materials/打印前请看.md#00_fit-七件怎么用) · [下载 A1 试装图解版打印包](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/A1_materials/SX150C_A1_试装图解版.zip) · [下载整个项目](https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip) · [Blender 工程](SX150C.blend) · [重建与测试](source/README.md)
 
@@ -15,7 +15,7 @@
 | 物料 | 用量 | 购买链接 | 选型与试装要点 |
 | --- | --- | --- | --- |
 | SX150C 可调电源模块 | 1 块 | [淘宝 · 电源模块](https://item.taobao.com/item.htm?id=862021442751) | 选 SK150C 款，详情图标为 ZK-SK150C。试框 ① 的主开口为 78.4 × 44.4 mm，已试装合适。 |
-| 4 mm 香蕉母座 | 红黑各 1 个 | [淘宝 · 香蕉插座](https://item.taobao.com/item.htm?id=909723612339) | 选“4mm 香蕉插座”。4 mm 是插接孔径，面板开孔另计。试片 ② 有 Ø8.0 和 Ø8.1 mm 两孔，先量穿板定位段外径。 |
+| 4 mm 香蕉母座 | 红黑各 1 个 | [淘宝 · 香蕉插座](https://item.taobao.com/item.htm?id=909723612339) | 选“4mm 香蕉插座”。4 mm 是插接孔径。试片 ② 有 Ø8.0 和 Ø8.1 mm 两孔，先确认两片绝缘件分别贴在面板两侧。 |
 | Mini PD3.1 USB-C 诱骗板 | 1 块 | [天猫 · PD 诱骗板](https://item.taobao.com/item.htm?id=1067224413274) | 背面 PD IN 用，商品标称 13 × 10 × 4 mm。用 ⑤ ＋ ⑥ 核对母座位置和供电线插入深度。 |
 | CH340E USB 转串口板 | 1 块 | [淘宝 · 串口板](https://item.taobao.com/item.htm?id=967672205574) | 选紫色 Type-C 款，用于右侧 CTRL。支架暂按 16 × 17 mm 设计，紫色板尺寸待用 ③ ＋ ④ 复核。 |
 
@@ -23,7 +23,7 @@
 
 ## 先打印试装件
 
-按手中的耗材选一行，先打印 `00_fit`。A、B 两款外壳共用这七件。打印包内含下表六个 3MF 工程、两张图和离线说明，解压后可用浏览器打开 `A1_materials/00_fit_试装说明.html`。
+按手中的耗材选一行，先打印 `00_fit`。A、B 两款外壳共用这七件。打印包内含下表六个 3MF 工程、两张示意图、香蕉座试装实拍和离线说明。解压后可用浏览器打开 `A1_materials/00_fit_试装说明.html`。
 
 | 拓竹 A1 耗材 | 试装盘与试切估算 | 横版 · 端子在左 | 高版 · 端子在下 |
 | --- | --- | --- | --- |
@@ -31,6 +31,14 @@
 | PETG Basic | [00_fit](A1_materials/PETG_Basic/SX150C_PETG_Basic_00_fit.3mf) · 13.0 g，58 分钟 | [A](A1_materials/PETG_Basic/SX150C_PETG_Basic_A.3mf) | [B](A1_materials/PETG_Basic/SX150C_PETG_Basic_B.3mf) |
 
 **全程断电试装。** 对照[七件位置图](A1_materials/00_fit.png)和 [USB-C 内外侧装配图](A1_materials/00_fit_USB.png)，按[逐件检查表](A1_materials/打印前请看.md#00_fit-七件怎么用)检查卡扣、香蕉座、两组 USB-C 和后盖螺丝。确认配合后再打印整壳，换材料时复测。
+
+### 香蕉座安装对比
+
+**两只母座都按右侧红座的方式安装。** 薄绝缘圈留在插口侧，厚绝缘套从机壳内侧装回，两者夹住白色试片。照片左侧黑座的两件都叠在外侧，需要重新装配。
+
+<img src="A1_materials/00_fit_Posts.png" width="320" alt="香蕉座试装实拍，左侧黑座的绝缘件叠在板外，右侧红座的绝缘件分居白色试片两侧。">
+
+照片只对比装法。比较松紧时，用同一只母座依次试两个孔。正式外壳的红黑孔均保留 Ø8.1 mm。详见[拆装顺序和复测方法](A1_materials/打印前请看.md#香蕉座安装对比)。
 
 ## 外壳尺寸与原版 A1 工程
 
