@@ -151,7 +151,8 @@ def pack(name,items,layout):
     for i,(key,a) in enumerate(items.items(),1):
         part=a.simplify(.0001)
         if key=='CTRL':part=part.rotate((0,0,-90))
-        orient=-90 if key in ('Rear','PD') else 90
+        # 01B: both fit coupons sit on their flat inside faces, with the USB recess facing up.
+        orient=-90 if key in ('Rear','PD','CTRL_wall','PD_wall') else 90
         part=part.rotate((orient,0,0))
         x0,y0,z0,x1,y1,z1=part.bounding_box()
         part=part.translate((-(x0+x1)/2,-(y0+y1)/2,-z0))

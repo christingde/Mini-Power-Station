@@ -4,7 +4,7 @@
 
 ![A 版左侧上下排列端子，B 版屏幕下方并排端子](preview/01_AB.png)
 
-**v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。SX150C 已通过试框验证。红色香蕉座试装合适，黑座待按[相同方式](#香蕉座安装对比)复测。两块 USB-C 小板的配合、串口电平、带载表现和温升尚待验证。
+**v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。SX150C 已通过试框验证。红色香蕉座试装合适，黑座待按[相同方式](#香蕉座安装对比)复测。两片 USB-C 孔板采用 01B 方案，用 PLA Basic 单独打印时成形良好。两块小板的配合、串口电平、带载表现和温升尚待验证。
 
 [淘宝购买链接](#物料选购与尺寸核对) · [七件试装图解](A1_materials/打印前请看.md#00_fit-七件怎么用) · [下载 A1 试装图解版打印包](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/A1_materials/SX150C_A1_试装图解版.zip) · [下载整个项目](https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip) · [Blender 工程](SX150C.blend) · [重建与测试](source/README.md)
 
@@ -27,8 +27,12 @@
 
 | 拓竹 A1 耗材 | 试装盘与试切估算 | 横版 · 端子在左 | 高版 · 端子在下 |
 | --- | --- | --- | --- |
-| PLA Basic | [00_fit](A1_materials/PLA_Basic/SX150C_PLA_Basic_00_fit.3mf) · 13.6 g，49 分钟 | [A](A1_materials/PLA_Basic/SX150C_PLA_Basic_A.3mf) | [B](A1_materials/PLA_Basic/SX150C_PLA_Basic_B.3mf) |
-| PETG Basic | [00_fit](A1_materials/PETG_Basic/SX150C_PETG_Basic_00_fit.3mf) · 13.0 g，58 分钟 | [A](A1_materials/PETG_Basic/SX150C_PETG_Basic_A.3mf) | [B](A1_materials/PETG_Basic/SX150C_PETG_Basic_B.3mf) |
+| PLA Basic | [00_fit](A1_materials/PLA_Basic/SX150C_PLA_Basic_00_fit.3mf) · 14.1 g，49 分钟 | [A](A1_materials/PLA_Basic/SX150C_PLA_Basic_A.3mf) | [B](A1_materials/PLA_Basic/SX150C_PLA_Basic_B.3mf) |
+| PETG Basic | [00_fit](A1_materials/PETG_Basic/SX150C_PETG_Basic_00_fit.3mf) · 13.4 g，58 分钟 | [A](A1_materials/PETG_Basic/SX150C_PETG_Basic_A.3mf) | [B](A1_materials/PETG_Basic/SX150C_PETG_Basic_B.3mf) |
+
+**已打过旧盘，只需补打 ③ `CTRL_wall` 和 ⑥ `PD_wall`。** 已有 01B 两片的可以直接配原支架试装。新版七件盘保留原位置和尺寸，两片孔板的字和沉槽朝上，平整内面贴床。A1 工程已为这两件设好底部 8 层、顶部 5 层。以工程方式打开，保持原朝向。使用通用 3MF 或 STL 时需自行设置。
+
+新版整盘已试切。02 右侧壁竖打仍待验证，A、B 整壳和后盖保持原打印方向。
 
 **全程断电试装。** 对照[七件位置图](A1_materials/00_fit.png)和 [USB-C 内外侧装配图](A1_materials/00_fit_USB.png)，按[逐件检查表](A1_materials/打印前请看.md#00_fit-七件怎么用)检查卡扣、香蕉座、两组 USB-C 和后盖螺丝。确认配合后再打印整壳，换材料时复测。
 
@@ -46,7 +50,7 @@
 
 | 拓竹 A1 工程 | 主体宽 × 高 × 深 | 端子布局与用途 | PETG 估算 |
 | --- | --- | --- | --- |
-| [00_fit · 试装](A1/00_fit.3mf) | 共 7 件 | 两版共用，含开孔试片、支架及螺丝试块 | 13.3 g · 59 分钟 |
+| [00_fit · 试装](A1/00_fit.3mf) | 共 7 件 | 两版共用，含 01B 孔板、支架及螺丝试块 | 13.8 g · 59 分钟 |
 | [A · 横版](A1/A.3mf) | 116 × 62 × 86 mm | 左侧上红下黑，孔距 24 mm | 109.0 g · 4 小时 48 分钟 |
 | [B · 高版](A1/B.3mf) | 98 × 78 × 86 mm | 下方左黑右红，孔距 19.05 mm | 110.7 g · 4 小时 49 分钟 |
 
@@ -75,7 +79,7 @@
 
 - [外壳与装配图](preview/) 包括 [A 版](preview/02_A.png)、[B 版](preview/02_B.png) 和 [拆下后盖的内部视图](preview/05_inside.png)。
 - [几何脚本](source/geometry.py) 定义开孔、壁厚、支架和排盘。[Blender 场景](SX150C.blend) 中的电路板与控制面板为示意件。
-- [验证记录](test/) 包含网格检查、三盘试切结果和控制页离线测试。运行 `node test/control.cjs` 即可复测控制逻辑，无需连接设备。
+- [验证记录](test/) 包含网格检查、三种耗材预设的试装盘试切结果、A/B 外壳试切结果和控制页离线测试。运行 `node test/control.cjs` 即可复测控制逻辑，无需连接设备。
 
 ## 参考资料
 
