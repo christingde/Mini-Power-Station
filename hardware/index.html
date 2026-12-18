@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SX150C · 整机硬件与接线工作单</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183441;background:#e8eef0;font:16px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+nav,section{max-width:1020px;margin:22px auto}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+nav{padding:0 14px}nav a{font-size:15px}nav a:last-child{color:white;background:#125b61;padding:7px 15px;border-radius:6px;text-decoration:none}
+section{background:white;padding:38px 52px 30px;border-radius:12px;box-shadow:0 3px 20px #223b4610}
+header,footer,.note,small,figcaption{color:#496471;font-size:14px}
+header{border-bottom:2px solid #165f62;padding-bottom:10px;color:#165f62;font-weight:bold;letter-spacing:.06em}
+footer{border-top:1px solid #c4d6dd;padding-top:10px;margin-top:20px}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2{font-size:clamp(24px,3.3vw,33px);line-height:1.3;margin:18px 0 7px;letter-spacing:.01em}
+h3{margin:18px 0 5px;color:#0d605b;font-size:19px}
+p{margin:5px 0 10px}
+a{color:#0b5f79;text-underline-offset:3px}
+strong{color:#105c59}b,strong{font-weight:700}
+figure{margin-top:14px}
+img{display:block;width:100%;border-radius:8px}
+figcaption{margin-top:7px}
+aside{margin-top:16px;border-left:4px solid #c87920;background:#fff4e4;padding:11px 16px;color:#654114}
+aside b{color:#813810}
+.split,.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.split p,.duo p{margin:4px 0}
+.duo{grid-template-columns:1.1fr 1fr;align-items:center;margin:12px 0 14px}
+.duo h3{margin:0 0 3px}.duo p+p{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;margin-top:9px}
+th,td{border-bottom:1px solid #d4dfe4;text-align:left;padding:8px;vertical-align:top}
+th{background:#e4eff1;color:#184954}
+td:first-child{font-weight:700;white-space:nowrap}
+tr,.duo,aside,figure{break-inside:avoid}
+#nets td:nth-child(2),#nets td:nth-child(3){width:24%}
+#nets td:first-child{width:10%;font:700 17px/1.45 Consolas,monospace}
+#nets tr:nth-child(5),#nets tr:nth-child(9){border-top:2px solid #9ab5bf}
+#nets tr:nth-child(5),#nets tr:nth-child(9){background:#f6f1fa;color:#643d77}
+#parts td:nth-child(2){width:29%}#parts td:nth-child(3){width:12%}
+#parts td:first-child,#mount td:first-child{color:#116461}
+input[type=checkbox]{accent-color:#12625f;width:15px;height:15px;margin:0 7px 0 0;vertical-align:-1px}
+label{cursor:pointer}
+.check{display:grid;grid-template-columns:22px 1fr;padding:7px 0;border-bottom:1px solid #dce5e8}
+.check input{margin-top:5px}
+.fields{background:#edf5f5;padding:10px 13px;line-height:1.95;margin-top:14px}
+.links{font-size:14px;margin-top:13px}
+@media screen and (max-width:720px){
+body{font-size:15px}section{padding:20px 14px;margin:10px 0;border-radius:0}
+.split,.duo{display:block}.duo img{margin-bottom:12px}
+nav{margin:13px auto}nav a,header,footer,.links{font-size:13px}
+table{font-size:13px}th,td{padding:6px 3px;overflow-wrap:anywhere}
+#nets td:first-child{font-size:14px}#nets td:nth-child(2),#nets td:nth-child(3){width:23%}
+#parts td:nth-child(3){width:14%}td:first-child{white-space:normal}
+aside{padding:10px}
+}
+@page{size:A4;margin:12mm 13mm}
+@media print{
+body{background:white;font-size:10.4pt;line-height:1.48;print-color-adjust:exact}
+nav,.screen{display:none}
+section{margin:0;padding:0;max-width:none;box-shadow:none;border-radius:0;min-height:271mm;display:flex;flex-direction:column}
+section+section{break-before:page}
+header,footer,.note,small,figcaption,.links{font-size:9pt}
+header{padding-bottom:2mm}footer{margin-top:auto;padding:2mm 0 0}
+section>div:last-of-type{break-inside:avoid}
+h1,h2{font-size:20pt;margin:3.8mm 0 1mm}h3{font-size:12pt;margin:3.4mm 0 1mm}
+p{margin:1mm 0 2mm}figure{margin:1.8mm 0 0}figcaption{margin-top:1mm}
+table{font-size:9.6pt;line-height:1.45;margin:2mm 0 1.5mm}
+th,td{padding:1.7mm 1.45mm}#nets td:first-child{font-size:10pt}
+a{color:inherit;text-decoration:none}.duo{margin:2mm 0 2mm}.duo img{max-height:63mm;object-fit:contain}.duo p+p{margin-top:2mm}
+aside,.fields{padding:2.6mm 3.2mm;margin:3mm 0}
+.check{padding:1.9mm 0}.links{margin-top:2mm}
+input[type=checkbox]{appearance:none;border:1px solid #577781;width:3mm;height:3mm;margin-right:1.6mm}
+input[type=checkbox]:checked:before{display:block;content:"✓";font:10pt/1 "Segoe UI Symbol";color:#0b625d}
+}
+</style>
+<nav><a href="../制作说明.html">制作说明</a><a href="#wire">接线图</a><a href="#list">逐线核对</a><a href="#bom">物料与紧固</a><a href="#assembly">装配与首测</a><a href="../output/pdf/SX150C-硬件与接线.pdf">A4 工作单 ↓</a></nav>
+<main>
+<section id="wire">
+<header><span>MINI POWER STATION　 /　 SX150C</span><span>01　整机接线</span></header>
+<h1>双 USB-C 桌面电源</h1>
+<p>背面 <b>PD IN</b> 为 SX150C 供电，面板可独立工作。右侧 <b>CTRL</b> 用于电脑读写 Modbus RTU。A、B 共用同一套接线。保留原风扇、旋钮和按键，输出由 SX150C 控制，无继电器。</p>
+<figure><a href="wiring.svg"><img src="wiring.svg" alt="主电源 P1 至 P4、电脑侧 C1 至 C4、模块侧 S1 至 S4 的隔离接线图，下一页列出所有端点"></a>
+<figcaption>按端子名称接线，图中的上下位置不代表排针顺序。P、C、S 为线号，U1 至 U4 为模块编号。<span class="screen">点图可放大。</span></figcaption></figure>
+<div class="split">
+<div><h3>先确认 20 V 档位</h3><p>对照手中受电板的配置图断电选档。<a href="https://github.com/chuckie0329/power_module/tree/main/modules/PD诱骗模块">参考受电板</a> A 款仅短接 4，B 款仅短接 1，与外壳版本无关。板型或丝印不匹配就暂停。单独测量电压及极性，断电后再接 P1、P2。</p></div>
+<div><h3>分开两侧电源</h3><p>电脑 USB 只给 U3 和 U4 的电脑侧供电。另一侧由机内独立的本地电源供电。电平未核实前，仅使用面板，先不接串口线束。隔离只针对串口。</p></div>
+</div>
+<h3>沿信号方向查线</h3>
+<table>
+<thead><tr><th>方向</th><th>起点</th><th>隔离板内部</th><th>终点</th></tr></thead>
+<tbody>
+<tr><td>电脑发请求</td><td>C3　CH340E TXD</td><td>3 脚 INB → 6 脚 OUTB</td><td>S3　SX RX</td></tr>
+<tr><td>模块回数据</td><td>S2　SX TX</td><td>7 脚 INA → 2 脚 OUTA</td><td>C2　CH340E RXD</td></tr>
+</tbody>
+</table>
+<aside><b>保留两条独立回路。</b> 不把 CTRL 的 5 V 并入主电源。确认 U4 两侧供电、信号参考地和屏蔽层没有被跨接。断开电脑不会自动关闭输出，接触端子前请断开两根 USB 线和负载并确认无残压。</aside>
+<footer><span>v0.1　·　整机试装版　 /　 A、B 共用</span><span>按模块接线　　01 / 04</span></footer>
+</section>
+<section id="list">
+<header><span>MINI POWER STATION　 /　 SX150C</span><span>02　线束检查</span></header>
+<h2>逐线核对端点</h2>
+<p>断电后按线号在两端做标记，逐根核对并勾选。U4 正面 J1 接电脑侧 C1–C4，J2 接模块侧 S1–S4。背面标注的是外部设备的引脚。紫色行待电平和供电能力确认后再接。</p>
+<table id="nets">
+<thead><tr><th>线号</th><th>端点 A</th><th>端点 B</th><th>复核项</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>U2 正极</td><td>U1 IN+</td><td>确认 20 V 正极，标红套管。</td></tr>
+<tr><td>P2</td><td>U2 负极</td><td>U1 IN−</td><td>与 P1 成对，回到输入负端。</td></tr>
+<tr><td>P3</td><td>U1 OUT+</td><td>红座接线片</td><td>检查绝缘，套管盖住裸露线端。</td></tr>
+<tr><td>P4</td><td>U1 OUT−</td><td>黑座接线片</td><td>与 P3 成对，不外接到 IN−。</td></tr>
+<tr><td>C1</td><td>电脑侧匹配电源</td><td>U4 VCC1 · 1 脚</td><td>仅从电脑侧取电，按 U3 电平稳压。</td></tr>
+<tr><td>C2</td><td>U4 OUTA · 2 脚</td><td>U3 RXD</td><td>接收 SX 回传的数据。</td></tr>
+<tr><td>C3</td><td>U3 TXD</td><td>U4 INB · 3 脚</td><td>发送电脑的请求。</td></tr>
+<tr><td>C4</td><td>U3 GND</td><td>U4 GND1 · 4 脚</td><td>电脑侧参考地，只与 C1 配对。</td></tr>
+<tr><td>S1</td><td>模块侧匹配电源</td><td>U4 VCC2 · 8 脚</td><td>随 U1 掉电，核实来源后再接。</td></tr>
+<tr><td>S2</td><td>U1 TX</td><td>U4 INA · 7 脚</td><td>回传路径经 U4 到 C2。</td></tr>
+<tr><td>S3</td><td>U4 OUTB · 6 脚</td><td>U1 RX</td><td>去程路径由 C3 经 U4 到此。</td></tr>
+<tr><td>S4</td><td>U1 通信 GND</td><td>U4 GND2 · 5 脚</td><td>S1 的回路地，不跨到 C4。</td></tr>
+</tbody></table>
+<p class="note screen">勾选仅保留在当前页面。可用浏览器打印保存记录。　<a href="接线表.csv">导出接线表 CSV</a></p>
+<h3>如何确定 C1、S1 的电压</h3>
+<p>先查两板的 TX/RX 规格，分别相对本侧地量 TX 空闲电压，再核对输入阈值、RX 耐压和供电电流。U4 每侧按对应逻辑独立选电压。ISO7721DR 的供电范围为 2.25–5.5 V。C11、C12 为两侧各自的 0.1 µF 去耦电容。</p>
+<p><strong>C1</strong>　核实 CH340E 小板的供电接法和电平。板上的 3V3 标注不能证明该脚能为隔离板供电。DTR 和未用电源脚分开绝缘。</p>
+<p><strong>S1</strong>　SX 辅助口仅在确认额定电流、参考地和逻辑电压后使用，必要时稳压。否则先留空，另行验证模块侧稳压方案及空间。禁止将 20 V 直连 U4。不要为取电另接 IN− 与通信地。</p>
+<div class="fields">U3 TX 空闲 ______ V　　C1 ______ V　　U1 TX 空闲 ______ V　　S1 ______ V<br>接收耐压核对 ______　　S1 来源及允许电流 ____________________　　复核人 ______</div>
+<div class="links">核对资料　<a href="https://www.ti.com/lit/ds/symlink/iso7721.pdf">TI ISO7721 数据表 · 图 5-4、表 5-1</a>　 /　<a href="https://www.wch.cn/products/CH340.html">沁恒 CH340</a>　 /　<a href="https://github.com/chuckie0329/power_module/tree/main/modules">参考项目模块资料</a></div>
+<footer><span>保留 TTL 串口　·　禁止接入 RS-232 或 RS-485 电平</span><span>02 / 04</span></footer>
+</section>
+<section id="bom">
+<header><span>MINI POWER STATION　 /　 SX150C</span><span>03　物料与紧固</span></header>
+<h2>一台用量与安装位置</h2>
+<p>尺寸单位为 mm。按商品规格选购，螺丝数量为单台用量。M2.5、M3 沿用商家标法，两款均为固万基碳钢镀镍十字圆头平尾自攻，长度从头下算起。不要换成普通机牙螺丝。</p>
+<table id="parts">
+<thead><tr><th>编号</th><th>物料</th><th>用量</th><th>安装与核对</th></tr></thead>
+<tbody>
+<tr><td>U1</td><td><a href="https://item.taobao.com/item.htm?id=862021442751">SX150C · ZK-SK150C</a></td><td>1 块</td><td>正面卡扣，保留原风扇。确认有 TTL Modbus。</td></tr>
+<tr><td>U2</td><td><a href="https://detail.tmall.com/item.htm?id=1067224413274">Mini PD3.1 受电板</a></td><td>1 块</td><td>后盖 ⑤ PD，板宽 × 长暂按 10 × 13。</td></tr>
+<tr><td>U3</td><td><a href="https://item.taobao.com/item.htm?id=967672205574">紫色 Type-C CH340E</a></td><td>1 块</td><td>右壁 ④ CTRL，暂按 16 × 17，实物待量。</td></tr>
+<tr><td>U4</td><td><a href="https://www.ti.com/product/ISO7721">ISO7721DR 隔离板</a></td><td>1 块</td><td>24 × 16 裸板，芯片 C366164 × 1，双侧独立供电。</td></tr>
+<tr><td>C11/12</td><td>100 nF · 50 V · X7R</td><td>2 颗</td><td>风华 1206B104K500NT，1206 封装，C110253。</td></tr>
+<tr><td>输出</td><td><a href="https://item.taobao.com/item.htm?id=909723612339">4 mm 香蕉母座</a></td><td>各 1 只</td><td>红正黑负，原配绝缘件、接线片和锁母。</td></tr>
+<tr><td>H1</td><td><a href="https://detail.tmall.com/item.htm?id=534923831046&amp;skuId=4819507860225">M2.5 × 8 圆头平尾自攻</a></td><td>4 颗</td><td>头径约 3.9，头厚约 1.4。两个支架各 2 颗。</td></tr>
+<tr><td>H2</td><td><a href="https://detail.tmall.com/item.htm?id=534923831046&amp;skuId=3193624904744">M3 × 10 圆头平尾自攻</a></td><td>4 颗</td><td>头径约 4.9，头厚约 1.8。后盖四角各 1 颗。</td></tr>
+<tr><td>H3</td><td>2.5 × 100 尼龙扎带</td><td>2 根</td><td>每板 1 根，选小头、带身厚约 1，另备替换件。</td></tr>
+<tr><td>H4</td><td>绝缘固定垫</td><td>1 片</td><td>底面靠后，含 U4 预留 26 × 18 × 10，避开焊点。</td></tr>
+<tr><td>H5</td><td>Ø10 × 2 自粘脚垫</td><td>4 个</td><td>机底四角。装饰面框选装，另备约 0.15 厚双面胶。</td></tr>
+<tr><td>W1</td><td>功率线与绝缘套管</td><td>1 套</td><td>输入、输出各一对。按端子、压降、温升选线。</td></tr>
+<tr><td>W2</td><td>通信线、插头与稳压</td><td>1 套</td><td>U4 两侧各 4 根软线，按第 2 页核实是否需稳压。</td></tr>
+<tr><td>W3</td><td>PD 充电器与两根 C 线</td><td>1 套</td><td>充电器须支持固定 20 V。CTRL 单独用数据线。</td></tr>
+</tbody></table>
+<p class="note screen"><a href="物料表.csv">整机物料 CSV</a>　 ·　<a href="uart-isolator/BOM.csv">U4 用量</a>　 ·　<a href="uart-isolator/assembly.svg">U4 正反面</a>　 ·　<a href="../物料尺寸核对.html">核对商品尺寸</a>　 ·　<a href="../A1_materials/00_fit_试装说明.html">打开 01B 试装图解</a></p>
+<h3>螺丝从壳外穿入，拧入打印件底孔</h3>
+<table id="mount">
+<thead><tr><th>位置</th><th>紧固件</th><th>壁厚</th><th>通孔</th><th>底孔 × 孔深</th><th>伸入</th><th>余深</th></tr></thead>
+<tbody>
+<tr><td>右侧 CTRL</td><td>H1 × 2</td><td>2.4</td><td>Ø2.85</td><td>Ø2.0 × 8.25</td><td>5.6</td><td>2.65</td></tr>
+<tr><td>背面 PD</td><td>H1 × 2</td><td>2.6</td><td>Ø2.85</td><td>Ø2.0 × 8.25</td><td>5.4</td><td>2.85</td></tr>
+<tr><td>后盖四角</td><td>H2 × 4</td><td>2.6</td><td>Ø3.4</td><td>Ø2.5 × 12</td><td>7.4</td><td>4.6</td></tr>
+</tbody></table>
+<p class="note">H1、H2 尺寸取自商家单批次图。按模型居中，H1 头部每侧覆盖孔边约 0.53，距 PD 沉槽约 1.06。数值未计打印误差和偏心，咬合力与实际插拔须用实物确认。</p>
+<figure>
+<svg viewBox="0 0 900 164" role="img" aria-label="后盖螺丝安装剖面。螺杆长 10，穿过后盖 2.6，深入螺丝柱 7.4，孔底还剩 4.6 毫米。" style="display:block;width:100%;font:18px 'Microsoft YaHei UI',sans-serif;fill:#17313d">
+<rect width="900" height="164" rx="9" fill="#eff5f6"/>
+<text x="20" y="49" style="font-weight:bold">H2　后盖剖面</text><text x="20" y="82">从壳外拧入</text><text x="20" y="114" font-size="16">长度不含螺丝头</text>
+<path d="M223 44H332.2V66H223ZM223 98H332.2V120H223Z" fill="#82b9b5"/>
+<path d="M332.2 44H863V120H332.2V96H836.2V68H332.2Z" fill="#c3d5dc"/>
+<path d="M223 57Q196 57 196 82T223 107Z M223 69H643V95H223Z" fill="#476273"/>
+<path d="M223 41V30H643V41 M223 124V134H836.2V124 M332.2 124V134 M643 101V134" fill="none" stroke="#3a6671" stroke-width="1.6"/>
+<g text-anchor="middle"><text x="433" y="23">螺杆 10</text><text x="278" y="156">壁厚 2.6</text><text x="487" y="156">伸入 7.4</text><text x="740" y="156">余深 4.6</text></g>
+</svg>
+</figure>
+<footer><span>同一款螺丝有多种长度　·　勿混用 H1 与 H2</span><span>03 / 04</span></footer>
+</section>
+<section id="assembly">
+<header><span>MINI POWER STATION　 /　 SX150C</span><span>04　装配与首测</span></header>
+<h2>先试装，再接电</h2>
+<div class="duo">
+<img src="../preview/03_ports.png" alt="从右后方看 B 版，CTRL 和 PD IN 各两颗小螺丝，背板四角共四颗大螺丝">
+<div><h3>从右后方看 B 版</h3>
+<p><strong>右壁 CTRL</strong>　③＋④ 先试串口板，字面朝外，两颗 H1 固定支架。</p>
+<p><strong>后盖 PD IN</strong>　⑤＋⑥ 先试受电板，两颗 H1 固定支架。用最厚的供电线正反试插。</p>
+<p><strong>后盖四角</strong>　用 ⑦ Pilot 的 Ø2.5 底孔试一颗 H2，先标记 7.4 mm 拧入深度。手动拧紧，发白、卡死或空转时停下检查。</p></div>
+</div>
+<h3>断电装配</h3>
+<label class="check"><input type="checkbox"><span><b>前面板。</b> 装面框时先试让位。两座均按薄绝缘圈 → 面板 → 厚绝缘套 → 接线片 → 锁母装配。A 上红下黑，B 左黑右红。接好输出线并绝缘，预接 U1 线束，从正面推入，确认两侧卡扣回弹。</span></label>
+<label class="check"><input type="checkbox"><span><b>两只支架。</b> 板边落在承台，板尾抵住限位。扎带穿侧槽跨过母座金属壳，避开元件和焊点。支架贴壳内，H1 从外穿入，贴合即停。装壳前后同一插头应能插到相同深度，小板不后退。</span></label>
+<label class="check"><input type="checkbox"><span><b>布线。</b> U4 用绝缘垫固定，暂不接通串口。功率线与信号线分开，给可拆后盖留线长。断电查极性、短路和两侧隔离，检查扇叶、出风口及盖缝。完成一段测试后断电再改线。</span></label>
+<h3>分段验证</h3>
+<label class="check"><input type="checkbox"><span><b>先测 U2，再接 U1。</b> 单独接 PD，测输出极性和重插后的电压。确认 20 V 再断电接入 U1。保持负载断开，设开机输出关闭、低功率保护，重启检查输出状态与残压。</span></label>
+<label class="check"><input type="checkbox"><span><b>再接 CTRL。</b> 完成第 2 页核对后接隔离板。先只读，地址和波特率以面板为准。核对输入、电压、电流量程及保护状态。先不接待测设备，确认软件值与台表相符后再带载。</span></label>
+<label class="check"><input type="checkbox"><span><b>最后合盖。</b> 低功率验证通过后断电，H2 对角逐步拧紧，贴脚垫。用合适的测试负载逐级复测端子、PD 口、支架与内壁温升。出现异常发热、异味、松动或变形即断电。</span></label>
+<aside><b>75 W 仅为控制页设定上限。</b> 评估该目标前需确认单口 20 V / 5 A、受电板能力、<a href="https://www.usb.org/usb-charger-pd">5 A E-Marker 线</a>及散热。量到 20 V 不能证明可取 5 A。PLA Basic 试件成形良好，整机持续负载和温升未验证。</aside>
+<div class="fields">机型 □ A　□ B　 材料 ________　 PD 实测 ______ V　 输出关闭残压 ______ V<br>测试负载 ______ W　 时长 ______ min　 最高温度 ______ ℃　 测点 ______________</div>
+<footer><span>详细步骤见项目根目录的制作说明　·　实物验证前保留试装状态</span><span>04 / 04</span></footer>
+</section>
+</main>
+<script>
+for(const cell of document.querySelectorAll('#nets tbody td:first-child')){
+  const label=document.createElement('label'),box=document.createElement('input')
+  box.type='checkbox'
+  label.append(box,cell.textContent)
+  cell.replaceChildren(label)
+}
+</script>
+</html>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 746" width="1160" height="746" role="img" aria-labelledby="title desc">
+  <title id="title">SX150C 双 USB-C 桌面电源 · 逐线接线图</title>
+  <desc id="desc">PD 正负接 SX 输入，SX 输出分别接红黑香蕉座。电脑串口经 ISO7721DR 隔离。两侧逻辑电源独立，信号按引脚名称连接，编号与接线表相同。</desc>
+  <defs>
+    <style>
+      text{font:20px "Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#17313d}
+      .label{font-weight:700;font-size:23px}.note{font-size:18px;fill:#405c69}
+      .mono{font:bold 21px Consolas,"DejaVu Sans Mono",monospace}
+      .hdr{fill:#fff;font-size:21px;font-weight:700}.muted{fill:#45616e}
+      .module{fill:#fff;stroke:#b0c5ce;stroke-width:2}
+      .hot{fill:#b5342e}.supply{fill:#774e94}.rx{fill:#165e9e}.tx{fill:#007466}
+      .p{stroke:#be3831}.g{stroke:#354d58}.a{stroke:#165e9e;marker-end:url(#blue)}
+      .b{stroke:#007466;marker-end:url(#green)}.v{stroke:#815599;stroke-dasharray:9 6}
+    </style>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path fill="#165e9e" d="M0 1 15 8 0 15Z"/></marker>
+    <marker id="green" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto"><path fill="#007466" d="M0 1 15 8 0 15Z"/></marker>
+    <g id="pin"><circle r="6" fill="white" stroke="#3f5866" stroke-width="3"/></g>
+    <g id="pair"><use href="#pin"/><use href="#pin" y="60"/></g>
+    <g id="quad"><use href="#pair"/><use href="#pair" y="120"/></g>
+  </defs>
+  <rect width="1160" height="746" rx="18" fill="#eef4f6"/>
+  <text x="28" y="41" class="label">01　主电源与输出</text>
+  <text x="1132" y="40" text-anchor="end" class="note">背面接充电器　·　断电接线　·　按实物丝印确认极性</text>
+  <rect class="module" x="30" y="64" width="246" height="172" rx="10"/>
+  <rect class="module" x="420" y="64" width="320" height="172" rx="10"/>
+  <rect class="module" x="884" y="64" width="246" height="172" rx="10"/>
+  <g fill="#213e4c">
+    <path d="M30 110V74Q30 64 40 64H266Q276 64 276 74V110Z"/>
+    <path d="M420 110V74Q420 64 430 64H730Q740 64 740 74V110Z"/>
+    <path d="M884 110V74Q884 64 894 64H1120Q1130 64 1130 74V110Z"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="hdr" x="153" y="95">U2　PD 受电板</text>
+    <text class="hdr" x="580" y="95">U1　SX150C 功率端子</text>
+    <text class="hdr" x="1007" y="95">前面板　4 mm</text>
+  </g>
+  <text x="51" y="154" class="mono">PD IN</text><text x="51" y="208" class="note">请求 20 V</text>
+  <text x="254" y="153" text-anchor="end" class="mono hot">+</text>
+  <text x="254" y="213" text-anchor="end" class="mono">−</text>
+  <text x="443" y="153" class="mono hot">IN+</text><text x="443" y="213" class="mono">IN−</text>
+  <text x="717" y="153" class="mono hot" text-anchor="end">OUT+</text>
+  <text x="717" y="213" class="mono" text-anchor="end">OUT−</text>
+  <path d="M580 131V218" stroke="#c8d6db" stroke-width="2"/>
+  <text x="910" y="153" class="hot">红色香蕉座　＋</text>
+  <text x="910" y="213">黑色香蕉座　−</text>
+  <circle cx="1090" cy="146" r="16" fill="white" stroke="#be3831" stroke-width="9"/>
+  <circle cx="1090" cy="206" r="16" fill="white" stroke="#253e48" stroke-width="9"/>
+  <g stroke-width="5" fill="none">
+    <path id="P1" class="p" d="M276 146H420"/><path id="P2" class="g" d="M276 206H420"/>
+    <path id="P3" class="p" d="M740 146H884"/><path id="P4" class="g" d="M740 206H884"/>
+  </g>
+  <use href="#pair" x="276" y="146"/><use href="#pair" x="420" y="146"/>
+  <use href="#pair" x="740" y="146"/><use href="#pair" x="884" y="146"/>
+  <g text-anchor="middle">
+    <text x="348" y="134" class="mono hot">P1</text><text x="348" y="194" class="mono">P2</text>
+    <text x="812" y="134" class="mono hot">P3</text><text x="812" y="194" class="mono">P4</text>
+  </g>
+  <text x="32" y="271" class="note">OUT− 单独回到黑座。禁止外接短线将 OUT−、IN− 或串口地并在一起。风扇保留原插头。</text>
+  <path d="M30 294H1130" stroke="#c0d1d7" stroke-width="2"/>
+  <text x="28" y="334" class="label">02　隔离串口</text>
+  <text x="1132" y="334" text-anchor="end" class="note">右侧 CTRL 接电脑　·　ISO7721DR 窄体八脚封装，顶视</text>
+  <rect class="module" x="30" y="357" width="246" height="288" rx="10"/>
+  <rect class="module" x="420" y="357" width="320" height="288" rx="10"/>
+  <rect class="module" x="884" y="357" width="246" height="288" rx="10"/>
+  <g fill="#145b61">
+    <path d="M30 403V367Q30 357 40 357H266Q276 357 276 367V403Z"/>
+    <path d="M420 403V367Q420 357 430 357H730Q740 357 740 367V403Z"/>
+    <path d="M884 403V367Q884 357 894 357H1120Q1130 357 1130 367V403Z"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="hdr" x="153" y="388">U3　CH340E 侧</text>
+    <text class="hdr" x="580" y="388">U4　ISO7721DR</text>
+    <text class="hdr" x="1007" y="388">U1　SX150C 侧</text>
+  </g>
+  <g text-anchor="end">
+    <text x="251" y="449" class="supply">电脑侧逻辑电源</text>
+    <text x="251" y="509" class="mono rx">RXD</text><text x="251" y="569" class="mono tx">TXD</text>
+    <text x="251" y="629" class="mono">GND</text>
+  </g>
+  <text x="907" y="449" class="supply">模块侧逻辑电源</text>
+  <text x="907" y="509" class="mono rx">TX</text><text x="907" y="569" class="mono tx">RX</text>
+  <text x="907" y="629">通信 GND</text>
+  <path d="M580 412V636" stroke="#97b0b8" stroke-dasharray="5 6" stroke-width="3"/>
+  <g class="mono">
+    <text x="439" y="449" class="mono supply">1 VCC1</text><text x="439" y="509" class="mono rx">2 OUTA</text>
+    <text x="439" y="569" class="mono tx">3 INB</text><text x="439" y="629" class="mono">4 GND1</text>
+    <g text-anchor="end">
+      <text x="721" y="449" class="mono supply">VCC2 8</text><text x="721" y="509" class="mono rx">INA 7</text>
+      <text x="721" y="569" class="mono tx">OUTB 6</text><text x="721" y="629" class="mono">GND2 5</text>
+    </g>
+  </g>
+  <g stroke-width="4" fill="none">
+    <path id="C1" class="v" d="M276 442H420"/><path id="C2" class="a" d="M420 502H285"/>
+    <path id="C3" class="b" d="M276 562H411"/><path id="C4" class="g" d="M276 622H420"/>
+    <path id="S1" class="v" d="M884 442H740"/><path id="S2" class="a" d="M884 502H749"/>
+    <path id="S3" class="b" d="M740 562H875"/><path id="S4" class="g" d="M740 622H884"/>
+    <path class="a" stroke-dasharray="5 5" d="M609 502H549"/>
+    <path class="b" stroke-dasharray="5 5" d="M549 562H609"/>
+  </g>
+  <use href="#quad" x="276" y="442"/><use href="#quad" x="420" y="442"/>
+  <use href="#quad" x="740" y="442"/><use href="#quad" x="884" y="442"/>
+  <g text-anchor="middle">
+    <text x="348" y="430" class="mono supply">C1</text><text x="348" y="490" class="mono rx">C2</text>
+    <text x="348" y="550" class="mono tx">C3</text><text x="348" y="610" class="mono">C4</text>
+    <text x="812" y="430" class="mono supply">S1</text><text x="812" y="490" class="mono rx">S2</text>
+    <text x="812" y="550" class="mono tx">S3</text><text x="812" y="610" class="mono">S4</text>
+  </g>
+  <text x="32" y="685" class="supply">紫色虚线　两侧分别供电，电平与供电能力确认后再接。禁止接入 PD 的 20 V。</text>
+  <text x="32" y="720" class="note">中间虚箭头仅表示芯片内部的信号方向。两侧电源与地均不跨接。U1 在两处代表同一块电源模块。</text>
+</svg>

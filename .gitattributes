@@ -4,4 +4,5 @@
 *.blend binary
 *.png binary
 *.zip binary
+*.pdf binary
 A1_materials/00_fit_*.html binary

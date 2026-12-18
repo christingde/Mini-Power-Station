@@ -9,6 +9,11 @@
 *.log
 *.zip
 !/A1_materials/SX150C_A1_试装图解版.zip
+!/output/U4-silk/MPS-U4_RevA_LargeText_Gerber.zip
+!/output/U4-silk/MPS-U4_RevA_EasyEDA.zip
+# Local export copies. Editable U4 source lives in hardware/uart-isolator.
+/output/U4-silk/MPS-U4/
+/output/U4-silk/assembly.svg
 __pycache__/
 *.py[cod]
 .venv/

@@ -149,11 +149,38 @@ def ring(n,x,y,z,ri,ro,d,m,edge=.06,teeth=0):
 def empty(n,p=None):
     a=b.data.objects.new(n,None);c.objects.link(a);a.parent=p
     a.empty_display_size=5;return a
-def screw(x,y,z,r,ang=0):
-    a=cyl('Socket head',x,y,z,r,1.25,gun,.2)
-    a.rotation_euler[2]=ang
-    u=cyl('Hex drive',x+.628*sin(ang),y-.628*cos(ang),z,r*.48,.03,black,0,count=6)
-    u.rotation_euler[2]=ang
+def screw(x,y,z,kind,ang=0):
+    """Visible head only. Datum is the bearing face. Dimensions from the two supplier drawings."""
+    spec,diameter,height,length={
+        'USB': ('M2.5 x 8',3.9,1.4,8), 'Rear': ('M3 x 10',4.9,1.8,10)
+    }[kind]
+    r=diameter/2
+    # Include the inner and outer corners of the cross in the radial samples.
+    a=math.atan(.14/.58)
+    angles=sorted({2*pi*i/64 for i in range(64)} |
+                  {k*pi/2+t for k in range(4) for t in (a,pi/2-a)})
+    n=len(angles)
+    verts=[];faces=[]
+    for radius,h in [(.93,0),(.99,.07),(1,.22),(.99,.39),(.94,.56),
+                     (.84,.71),(.71,.84),(.61,.92),(None,1),(None,.34)]:
+        for t in angles:
+            c0,s0=cos(t),sin(t)
+            rho=radius or min(.58/max(abs(c0),abs(s0)),.14/max(.001,min(abs(c0),abs(s0))))
+            verts.append((r*rho*c0,r*rho*s0,height*h))
+    for j in range(9):
+        for i in range(n):
+            u=j*n+i;v=j*n+(i+1)%n
+            faces.append((u,v,v+n,u+n))
+    faces.extend([tuple(reversed(range(n))),tuple(range(9*n,10*n))])
+    ob=mesh(kind+' / '+spec+' / cross recess',verts,faces,silver)
+    ob.location=(x,y,z);ob.rotation_euler=(pi/2,0,ang)
+    ob.data.materials.append(graph)
+    for poly in ob.data.polygons:
+        poly.use_smooth=poly.index<8*n
+        if 8*n<=poly.index<9*n or poly.index==9*n+1:poly.material_index=1
+    ob['head_diameter_mm']=diameter
+    ob['head_height_mm']=height
+    ob['under_head_length_mm']=length
 def label(s,x,y,z,h,m,maxw=0):
     t=b.data.curves.new('Legend','FONT')
     t.body=s
@@ -217,7 +244,7 @@ def usb(name,t):
     for i in range(12):rect('Contact',(i-5.5)*.46,front-.13,.27,.24,.03,.11,.025,gold,0)
     rect('IC',0,d*.61,-1,3.8,3.7,1.3,.18,black)
     for i in [-1,1]:
-        screw(i*(w/2+(6.65 if name=="PD" else 5.1)),-t-.625,-h+.4,2.2)
+        screw(i*(w/2+(6.65 if name=="PD" else 5.1)),-t,-h+.4,'USB')
         cyl('Pad',i*(w/2-1.4),d-1.4,-1.63,.82,.15,gold,0,'z')
 def isolator():
     z=-H/2+data['side']
@@ -255,8 +282,8 @@ for style,config in data['models'].items():
     par=root
     for i in [-1,1]:
         for j in [-1,1]:
-            screw(i*(W/2-6.2),86.625,j*(H/2-6.2),2.8,pi)
-            cyl('Rubber pad',i*(W/2-11),42+30*j,-H/2-1.1,4.6,2.2,rubber,.3,'z')
+            screw(i*(W/2-6.2),data['rear']+data['back'],j*(H/2-6.2),'Rear',pi)
+            cyl('Rubber pad',i*(W/2-11),42+30*j,-H/2-1,5,2,rubber,.3,'z')
 par=None;c=stage
 b.ops.mesh.primitive_plane_add(size=6000,location=(0,0,-.01))
 plane=setup(b.context.object,'Studio sweep',paper)
@@ -280,7 +307,7 @@ ca.lens=68
 def pose(tag,x,y,angle,hide=False):
     co,a=rigs[tag]
     co.hide_render=hide;co.hide_viewport=hide
-    a.location=Vector((x,y,data['models'][tag]['H']/2+2.2)) - Quaternion((0,0,1),radians(angle))@Vector((0,42,0))
+    a.location=Vector((x,y,data['models'][tag]['H']/2+2)) - Quaternion((0,0,1),radians(angle))@Vector((0,42,0))
     a.rotation_euler.z=radians(angle)
 def frame(pos,aim,w,h,lens=68):
     cam.location=pos;track(cam,aim)

@@ -1,12 +1,20 @@
 # Mini Power Station
 
-基于 SX150C 的双 USB-C 桌面可调电源。背面 **PD IN** 接充电器，右侧 **CTRL** 接电脑，前面板保留旋钮、按键和一对 4 mm 香蕉插座。只接 PD 即可用面板调节。接入电脑后，浏览器可读取状态、设置电压与限流、开关主输出。
+基于 SX150C 的双 USB-C 桌面可调电源。背面 **PD IN** 接充电器，右侧 **CTRL** 接电脑，前面板保留旋钮、按键和一对 4 mm 香蕉插座。只接 PD 即可用面板调节。浏览器控制页支持读取状态、设置电压与限流和开关主输出，串口链路待实测。
 
 ![A 版左侧上下排列端子，B 版屏幕下方并排端子](preview/01_AB.png)
 
 **v0.1 试装版** · 两款外壳已通过几何检查和 Bambu Studio 试切片，控制页已通过离线模拟测试。SX150C 已通过试框验证。红色香蕉座试装合适，黑座待按[相同方式](#香蕉座安装对比)复测。两片 USB-C 孔板采用 01B 方案，用 PLA Basic 单独打印时成形良好。两块小板的配合、串口电平、带载表现和温升尚待验证。
 
 [淘宝购买链接](#物料选购与尺寸核对) · [七件试装图解](A1_materials/打印前请看.md#00_fit-七件怎么用) · [下载 A1 试装图解版打印包](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/A1_materials/SX150C_A1_试装图解版.zip) · [下载整个项目](https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip) · [Blender 工程](SX150C.blend) · [重建与测试](source/README.md)
+
+**整机硬件与接线**　[四页 A4 工作单](output/pdf/SX150C-硬件与接线.pdf) · [接线图](hardware/wiring.svg) · [逐线表](hardware/接线表.csv) · [单台物料表](hardware/物料表.csv) · [固定件](#固定件与装配)
+
+下载整个项目后，用浏览器打开 [hardware/index.html](hardware/index.html) 可逐线勾选并打印记录。沿用现成模块和线束，A、B 两版共用电路，无需定制主板 PCB。
+
+**U4 串口隔离板 · Rev A 大字试制版**　[制板用 Gerber ZIP](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/output/U4-silk/MPS-U4_RevA_LargeText_Gerber.zip) · [嘉立创 EDA 专业版工程 ZIP](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/output/U4-silk/MPS-U4_RevA_EasyEDA.zip) · [焊接说明](hardware/uart-isolator/README.md) · [正反面对照图](hardware/uart-isolator/assembly.svg) · [原理图](hardware/uart-isolator/schematic.png)
+
+每台装一块 24 × 16 mm 的 U4。每块手焊一颗 **TI ISO7721DR**（立创 C366164）和两颗 **风华 1206B104K500NT**（立创 C110253）。[首批两块用量与备选芯片](hardware/uart-isolator/README.md#首批两块的物料) · [物料 CSV](hardware/uart-isolator/BOM.csv)。制板文件已通过设计检查，尚未实焊或验证两侧供电和串口电平。
 
 ## 物料选购与尺寸核对
 
@@ -20,6 +28,20 @@
 | CH340E USB 转串口板 | 1 块 | [淘宝 · 串口板](https://item.taobao.com/item.htm?id=967672205574) | 选紫色 Type-C 款，用于右侧 CTRL。支架暂按 16 × 17 mm 设计，紫色板尺寸待用 ③ ＋ ④ 复核。 |
 
 [下载物料尺寸核对表（HTML）](https://github.com/christingde/Mini-Power-Station/raw/refs/heads/main/物料尺寸核对.html)，用浏览器打开即可打印并填写实测数据。也可下载整个项目，在根目录打开 [物料尺寸核对.html](物料尺寸核对.html)，直接跳转到试装图解和制作说明。
+
+## 固定件与装配
+
+两种螺丝均按固万基商品尺寸图选用碳钢镀镍十字圆头平尾自攻。M2.5、M3 是店铺规格写法，选购时确认自攻牙，长度从头下量起。每台共 8 颗，装配从壳外穿入。实物咬合力待验证。
+
+| 编号 | 选型与用量 | 用途与装配检查 |
+| --- | --- | --- |
+| H1 | [M2.5 × 8](https://detail.tmall.com/item.htm?id=534923831046&skuId=4819507860225) × 4，头径约 3.9 mm、厚约 1.4 mm | 右壁和后盖 USB-C 支架各两颗，通孔 Ø2.85，底孔 Ø2.0 深 8.25 mm。分别伸入 5.6、5.4 mm。先用 01B 两片检查插拔。 |
+| H2 | [M3 × 10](https://detail.tmall.com/item.htm?id=534923831046&skuId=3193624904744) × 4，头径约 4.9 mm、厚约 1.8 mm | 后盖四角，通孔 Ø3.4，主壳底孔 Ø2.5 深 12 mm，伸入 7.4 mm。先用 ⑦ 试拧，合盖时对角紧固。 |
+| H3 | 2.5 × 100 mm 窄尼龙扎带 × 2 | 两块小板各一根，穿侧槽跨过母座金属壳，避开元件、焊点和锁扣干涉。 |
+| H4 | 绝缘固定垫 × 1 | U4 放在底面靠后，含垫预留 26 × 18 × 10 mm。 |
+| H5 | Ø10 × 2 mm 自粘脚垫 × 4 | 机底四角。选装 Trim 面框时另用约 0.15 mm 薄双面胶。 |
+
+SX150C 用原卡扣。红黑香蕉座用自带绝缘件、接线片和锁母。PLA Basic 试装时手拧到贴合即停，孔边发白、开裂或滑牙时先停下检查。此次校核保留原开孔与打印方向。
 
 ## 先打印试装件
 
@@ -60,12 +82,16 @@
 
 ## 电路与电脑控制
 
+![SX150C 逐线接线图，主功率 P1 至 P4、隔离器两侧 C1 至 C4 和 S1 至 S4](hardware/wiring.svg)
+
 | 回路 | 连接 |
 | --- | --- |
 | 主电源 | USB-C PD 受电板请求 20 V → SX150C 输入 → SX150C 输出 → 前面板香蕉座 |
-| 控制 | 电脑 USB-C ↔ CH340E ↔ ISO7721 双向串口隔离 ↔ SX150C 的 TTL Modbus RTU |
+| 控制 | 电脑 USB-C ↔ CH340E ↔ U4 双向串口隔离 ↔ SX150C 的 TTL Modbus RTU |
 
 本版省去继电器、ESP32 和蓝牙。电脑直接与 SX150C 通信，使用仓库内的控制页。原项目中面向 ESP32 的上位机协议不适用。
+
+**先接功率回路，串口单独验证。** 断电选档并单独核实 PD 输出 20 V 和极性。禁止外接短线将 OUT− 并到 IN− 或通信地。U4 采用两侧独立供电、收发各一路、输入侧掉电时输出默认高电平的隔离器。C1、S1 的电压和来源需要按板核实。未确认 TX/RX 逻辑电平、输入耐压、辅助电流与两侧隔离前，保留面板操作。两侧 GND 不跨接。详见[逐线核对与上电顺序](output/pdf/SX150C-硬件与接线.pdf)。
 
 1. 用桌面 Chrome 或 Edge 打开本地 [Control.html](Control.html)，可先选择「离线演示」体验读写流程。
 2. 实机接线前先确认两侧逻辑电平和供电。不要将电脑 USB 的 5 V 接入主功率回路，也不要跨接隔离器两侧的地。

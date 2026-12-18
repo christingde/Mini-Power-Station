@@ -19,11 +19,11 @@ footer{font-size:.88em;color:#455f6e;margin-top:1.3em}
 ul{padding-left:1.3em}li{margin:.4em 0}
 @media(max-width:720px){body{font-size:15px}main{margin:0;border-radius:0}thead{display:none}td{display:block;padding:.45em;border:none}td:first-child{background:#edf5f6;margin-top:12px}td small{display:inline;margin-left:.6em}td:nth-child(2)::before{content:"商品图　";font-weight:bold}td:nth-child(3)::before{content:"模型与试装　";font-weight:bold}}
 @page{size:A4;margin:13mm}
-@media print{body,main{background:white;font-size:10.4pt;margin:0;padding:0}a{color:inherit}tr{break-inside:avoid}aside,th{print-color-adjust:exact}}
+@media print{body,main{background:white;font-size:10.2pt;line-height:1.47;margin:0;padding:0}th,td{padding:.5em}td small{line-height:1.38}p,h2,ul,li,aside,footer{margin:.45em 0}a{color:inherit}tr{break-inside:avoid}aside,th{print-color-adjust:exact}}
 </style>
 <main>
-<header><span>MINI POWER STATION　/　v0.1</span><span>2026-12-17　·　单位 mm</span></header>
-<h1>四款物料与外壳开孔核对</h1>
+<header><span>MINI POWER STATION　/　v0.1</span><span>2026-12-19　·　单位 mm</span></header>
+<h1>模块、端子与固定件尺寸核对</h1>
 <p>点物料名可打开对应商品。尺寸取自商品详情图，同一链接可能包含多个型号。请核对所选规格，再用下方记录栏填写实测数据。试件编号对应<a href="https://github.com/christingde/Mini-Power-Station/blob/main/A1_materials/00_fit.png">七件位置图</a>。</p>
 <table>
 <thead><tr><th>物料与图纸位置</th><th>商品详情图标注</th><th>当前模型与试装结论</th></tr></thead>
@@ -48,6 +48,16 @@ ul{padding-left:1.3em}li{margin:.4em 0}
 <td>参数表标固定孔 Ø2。对照图中 <b>16 × 17</b> 尺寸线画在绿色板旁，紫色板未单独标注长宽。黑色板标为 18 × 20。</td>
 <td>试装 ③ ＋ ④。参考原项目暂按 16 × 17、板底至接口中心 3.25 建模。紫色板长宽、接口高度与前伸量仍需确认。</td>
 </tr>
+<tr>
+<td><a href="https://detail.tmall.com/item.htm?id=534923831046&amp;skuId=4819507860225">H1　M2.5 × 8</a><small>固万基 · 平尾自攻</small></td>
+<td>头径约 3.9，头厚约 1.4，杆长 8。两组支架各 2 颗。</td>
+<td>通孔 Ø2.85，支架底孔 Ø2.0 深 8.25。右侧伸入 5.6，背面伸入 5.4。居中时距 PD 沉槽约 1.06。用 01B 两片试装。</td>
+</tr>
+<tr>
+<td><a href="https://detail.tmall.com/item.htm?id=534923831046&amp;skuId=3193624904744">H2　M3 × 10</a><small>固万基 · 平尾自攻</small></td>
+<td>头径约 4.9，头厚约 1.8，杆长 10。后盖四角共 4 颗。</td>
+<td>通孔 Ø3.4，主壳底孔 Ø2.5 深 12。穿过后盖后伸入 7.4。先在 ⑦ 试拧到同一深度。</td>
+</tr>
 </tbody>
 </table>
 <aside><b>香蕉座先核对装法，再判断孔径。</b> 对照<a href="https://github.com/christingde/Mini-Power-Station/blob/main/A1_materials/打印前请看.md#香蕉座安装对比">左右实拍</a>，两只都按右侧红座安装。由外向内依次为薄绝缘圈、面板、厚绝缘套、接线片、螺母。左侧黑座的绝缘件叠在板外，需重装。用同一只母座试两个孔，锁紧后应不晃、不转。仍不合适时再测定位段和孔径。</aside>
@@ -57,7 +67,8 @@ ul{padding-left:1.3em}li{margin:.4em 0}
 <li>定位段外径 ______　凸台高度 ______　试片左孔 ______　右孔 ______</li>
 <li>PD 板宽 × 长 ______ × ______　板底至接口中心 ______　母座伸出板边 ______　插拔 ______</li>
 <li>紫色板宽 × 长 ______ × ______　板底至接口中心 ______　母座伸出板边 ______　插拔 ______</li>
+<li>H1 两组支架咬合 ______　螺丝头避让 ______　H2 试块咬合 ______　孔边无裂纹 □</li>
 </ul>
-<footer><a href="https://github.com/chuckie0329/power_module">原项目采购清单</a>　·　<a href="https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip">下载整个项目</a> 后，解压并从项目根目录打开本表，即可离线查看<a href="A1_materials/00_fit_试装说明.html#posts">香蕉座安装对比</a>、<a href="制作说明.html">外壳与装配说明</a>和<a href="source/geometry.py">几何参数</a>。</footer>
+<footer><a href="https://github.com/chuckie0329/power_module">原项目采购清单</a>　·　<a href="https://github.com/christingde/Mini-Power-Station/archive/refs/heads/main.zip">下载整个项目</a> 后，解压并从项目根目录打开本表，即可离线查看<a href="A1_materials/00_fit_试装说明.html#posts">香蕉座安装对比</a>、<a href="hardware/index.html#bom">整机用量与紧固件</a>、<a href="制作说明.html">制作说明</a>和<a href="source/geometry.py">几何参数</a>。</footer>
 </main>
 </html>

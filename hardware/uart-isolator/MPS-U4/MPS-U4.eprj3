@@ -1,0 +1,72 @@
+{
+  "name": "MPS-U4",
+  "owner_uuid": "00000000000000000000000000000000",
+  "creator_uuid": "00000000000000000000000000000000",
+  "modifier_uuid": "00000000000000000000000000000000",
+  "created_at": "2026-12-18 16:24:18",
+  "updated_at": "2026-12-18 16:24:18",
+  "content": "SX150C | UART isolation | prototype",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "fb85ccbc112ee879": {
+        "uuid": "fb85ccbc112ee879",
+        "title": "U4",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "ff0643ad65e939bb": {
+        "uuid": "ff0643ad65e939bb",
+        "name": "UART",
+        "board": "fb85ccbc112ee879",
+        "source": "",
+        "version": "1797611058616",
+        "updateTime": 1797611058616
+      }
+    },
+    "sheets": {
+      "eff7ea94bc2fca2f": {
+        "uuid": "eff7ea94bc2fca2f",
+        "title": "Isolation",
+        "schematic_uuid": "ff0643ad65e939bb",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797611058616",
+        "updateTime": 1797611058616
+      }
+    },
+    "pcbs": {
+      "fabcef9e2766ab95": {
+        "uuid": "fabcef9e2766ab95",
+        "title": "U4",
+        "board": "fb85ccbc112ee879",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797611058616",
+        "updateTime": 1797611058616
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "00000000000000000000000000000000"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}
